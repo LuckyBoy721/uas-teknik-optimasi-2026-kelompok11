@@ -6,7 +6,19 @@
 <style>
   @page {
     size: A4;
-    margin: 20mm 20mm 20mm 20mm;
+    margin: 22mm 22mm 20mm 22mm;
+    @top-left {
+      content: "Laporan Studi Kasus Teknik Optimasi";
+      font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @top-right {
+      content: "Kelompok 11 (Data_3 | Skenario 3)";
+      font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
     @bottom-center {
       content: "Halaman " counter(page);
       font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
@@ -15,105 +27,117 @@
     }
   }
   @page :first {
+    margin: 22mm 24mm 20mm 24mm;
+    @top-left { content: none; }
+    @top-right { content: none; }
     @bottom-center { content: none; }
   }
   * { box-sizing: border-box; }
   body {
     font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
     font-size: 10.5pt;
-    line-height: 1.5;
+    line-height: 1.55;
     color: #0f172a;
     margin: 0;
   }
+
+  /* Halaman Sampul Klasik Akademis */
   .cover {
     page-break-after: always;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    min-height: 252mm;
+    min-height: 250mm;
     text-align: center;
-    padding: 8mm 6mm;
+    padding: 4mm 0;
   }
-  .cover-top h3 {
-    margin: 0;
-    font-size: 13pt;
-    letter-spacing: 0.4px;
+  .cover-top .label {
+    font-size: 12pt;
+    font-weight: bold;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
+    margin: 0;
   }
-  .cover-top p {
+  .cover-top .course {
+    font-size: 11pt;
     margin: 4px 0 0 0;
-    font-size: 10.5pt;
-    color: #334155;
+    color: #1e293b;
   }
   .cover-title {
-    margin: 12mm 0;
-  }
-  .cover-title .tag {
-    display: inline-block;
-    border: 1px solid #1e3a8a;
-    color: #1e3a8a;
-    padding: 3px 12px;
-    font-size: 9.5pt;
-    font-weight: bold;
-    letter-spacing: 0.6px;
-    margin-bottom: 10px;
+    margin: 6mm 0;
   }
   .cover-title h1 {
-    font-size: 16pt;
-    line-height: 1.35;
+    font-size: 15.5pt;
+    line-height: 1.4;
     margin: 0 auto;
-    max-width: 155mm;
-    color: #0f172a;
+    max-width: 154mm;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
   }
   .cover-title .sub {
-    margin-top: 8px;
+    margin-top: 10px;
     font-size: 11pt;
+    font-style: italic;
     color: #334155;
   }
   .cover-logo img {
-    width: 44mm;
+    width: 46mm;
     height: auto;
   }
-  .cover-meta {
+  .cover-authors {
     width: 100%;
-    max-width: 140mm;
-    border-top: 1.5px solid #0f172a;
-    border-bottom: 1.5px solid #0f172a;
-    padding: 10px 0;
-    text-align: left;
-    font-size: 10.5pt;
+    max-width: 128mm;
+    font-size: 11pt;
   }
-  .cover-meta table {
+  .cover-authors .by {
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 10pt;
+    letter-spacing: 0.5px;
+  }
+  .cover-authors table {
     width: 100%;
     border-collapse: collapse;
+    margin: 0 auto 12px auto;
   }
-  .cover-meta td {
+  .cover-authors td {
     padding: 3px 6px;
-    vertical-align: top;
+    text-align: left;
   }
-  .cover-meta td.lbl {
-    width: 44mm;
-    font-weight: bold;
+  .cover-authors td.nim {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    width: 34mm;
+  }
+  .cover-lecturer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #94a3b8;
+    font-size: 10pt;
+    color: #1e293b;
   }
   .cover-bottom {
     font-size: 11pt;
     font-weight: bold;
-    line-height: 1.4;
+    line-height: 1.45;
+    text-transform: uppercase;
   }
 
+  /* Heading dan Paragraf */
   h1.sec {
     font-size: 13pt;
     color: #0f172a;
     border-bottom: 1.5px solid #1e3a8a;
     padding-bottom: 3px;
-    margin: 16px 0 8px 0;
+    margin: 14px 0 8px 0;
     page-break-after: avoid;
   }
   h2.subsec {
     font-size: 11pt;
     color: #1e3a8a;
-    margin: 12px 0 6px 0;
+    margin: 12px 0 5px 0;
     page-break-after: avoid;
   }
   p {
@@ -122,33 +146,112 @@
   }
   ul, ol {
     margin: 4px 0 10px 0;
-    padding-left: 18px;
+    padding-left: 20px;
   }
   li { margin-bottom: 3px; }
-  .math-block {
+  code {
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+    font-size: 9pt;
+    background: #f1f5f9;
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+
+  /* Matematika ala LaTeX */
+  .math-sym {
+    font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+    font-size: 9.8pt;
+  }
+  .eq-box {
     background: #f8fafc;
-    border-left: 3px solid #1e3a8a;
-    padding: 7px 12px;
-    margin: 6px 0 10px 0;
-    font-size: 10pt;
+    border-left: 2.5px solid #1e3a8a;
+    padding: 8px 12px;
+    margin: 8px 0 10px 0;
     page-break-inside: avoid;
   }
-  .math-line {
-    margin: 3px 0;
+  .eq-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0;
+    gap: 10px;
+  }
+  .eq-expr {
+    flex: 1;
+    text-align: center;
+    font-size: 10.5pt;
+  }
+  .eq-expr-left {
+    flex: 1;
+    text-align: left;
+    font-size: 10pt;
+  }
+  .eq-num {
+    width: 28px;
+    text-align: right;
+    font-size: 9.5pt;
+    color: #475569;
+  }
+  .sigma-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.0;
+    margin: 0 2px;
+  }
+  .sig-top, .sig-bot {
+    font-size: 7pt;
+    font-style: normal;
+  }
+  .sig-sym {
+    font-size: 13pt;
+    line-height: 0.95;
+  }
+  .cases-wrap {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    text-align: left;
+  }
+  .cases-brace {
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 25pt;
+    font-weight: 200;
+    line-height: 1;
+    margin: 0 5px 0 3px;
+  }
+  .cases-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 10pt;
+  }
+
+  /* Tabel Ilmiah (Judul di Atas) */
+  .tbl-cap {
+    font-size: 9.5pt;
+    font-weight: bold;
+    color: #0f172a;
+    margin: 8px 0 4px 0;
+    page-break-after: avoid;
   }
   table.data-tbl {
     width: 100%;
     border-collapse: collapse;
-    margin: 8px 0 12px 0;
-    font-size: 9.5pt;
+    margin: 0 0 10px 0;
+    font-size: 9.3pt;
     page-break-inside: avoid;
   }
   table.data-tbl th, table.data-tbl td {
-    border: 1px solid #cbd5e1;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
     padding: 5px 7px;
   }
   table.data-tbl thead th {
-    background: #eff6ff;
+    border-top: 1.5px solid #0f172a;
+    border-bottom: 1.5px solid #0f172a;
+    background: #f8fafc;
     color: #0f172a;
     text-align: left;
   }
@@ -158,8 +261,12 @@
   }
   table.data-tbl tr.tot-row td {
     font-weight: bold;
+    border-top: 1.5px solid #0f172a;
+    border-bottom: 1.5px solid #0f172a;
     background: #f8fafc;
   }
+
+  /* Matriks Hungarian */
   .mat-group-title {
     margin: 10px 0 4px 0;
     font-size: 9.5pt;
@@ -170,7 +277,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin: 6px 0 10px 0;
+    margin: 4px 0 10px 0;
     page-break-inside: avoid;
   }
   .matrix-box {
@@ -203,6 +310,8 @@
     font-weight: bold;
     color: #1e3a8a;
   }
+
+  /* Gambar */
   .fig-box {
     margin: 10px 0;
     text-align: center;
@@ -210,7 +319,7 @@
   }
   .fig-box img {
     width: 100%;
-    max-width: 168mm;
+    max-width: 164mm;
     border: 1px solid #cbd5e1;
   }
   .fig-cap {
@@ -219,15 +328,37 @@
     margin-top: 4px;
   }
   .page-break { page-break-before: always; }
-  pre.code-box {
-    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
-    font-size: 7.4pt;
-    line-height: 1.35;
-    background: #f8fafc;
+
+  /* Lampiran Kode Bernomor Baris */
+  .code-wrap {
     border: 1px solid #cbd5e1;
-    padding: 8px 10px;
+    background: #f8fafc;
+    padding: 6px 0;
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+    font-size: 6.9pt;
+    line-height: 1.35;
+  }
+  .code-line {
+    display: flex;
+    padding: 0 8px 0 0;
+  }
+  .code-line:nth-child(even) {
+    background: #f1f5f9;
+  }
+  .ln {
+    width: 28px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 7px;
+    color: #64748b;
+    border-right: 1px solid #cbd5e1;
+    margin-right: 8px;
+    user-select: none;
+  }
+  .lc {
     white-space: pre-wrap;
     word-break: break-word;
+    flex: 1;
   }
   .note-small {
     font-size: 8.8pt;
@@ -239,33 +370,34 @@
 
 <section class="cover">
   <div class="cover-top">
-    <h3>Universitas Negeri Surabaya</h3>
-    <p>Fakultas Matematika dan Ilmu Pengetahuan Alam &bull; Program Studi S1 Sains Data</p>
+    <p class="label">Laporan Take-Home Case Study</p>
+    <p class="course">Mata Kuliah Teknik Optimasi &bull; Semester Gasal 2026/2027</p>
   </div>
 
   <div class="cover-title">
-    <div class="tag">TAKE-HOME CASE STUDY &bull; SEMESTER GASAL 2026/2027</div>
     <h1>Optimasi Penugasan Armada dan Penjadwalan Penggantian serta Mode Pengisian Baterai Kendaraan Listrik (EV)</h1>
-    <div class="sub">Studi Kasus Kelompok 11: Dataset <code>Data_3</code> dan Skenario 3 (Pembatasan Jadwal Bengkel dan Kapasitas Gardu)</div>
+    <div class="sub">Kelompok 11: Dataset <code>Data_3</code> dan Skenario 3 (Pembatasan Jadwal Bengkel dan Kapasitas Gardu)</div>
   </div>
 
   <div class="cover-logo">
     <img src="assets/logo_unesa.png" alt="Logo UNESA">
   </div>
 
-  <div class="cover-meta">
+  <div class="cover-authors">
+    <div class="by">Disusun oleh Kelompok 11</div>
     <table>
-      <tr><td class="lbl">Mata Kuliah</td><td>: Teknik Optimasi</td></tr>
-      <tr><td class="lbl">Dosen Pengampu</td><td>: Dr. Belgis Ainatul Iza, S.Si., M.Mat.</td></tr>
-      <tr><td class="lbl">Kelompok</td><td>: Kelompok 11 (Skenario 3, Dataset <code>Data_3</code>)</td></tr>
-      <tr><td class="lbl">Anggota 1</td><td>: Muhammad Radifan Asyauri (NIM: 23031554114)</td></tr>
-      <tr><td class="lbl">Anggota 2</td><td>: Moch Akbar Hanafi (NIM: 23031554018)</td></tr>
+      <tr><td>1. Muhammad Radifan Asyauri</td><td class="nim">NIM 23031554114</td></tr>
+      <tr><td>2. Moch Akbar Hanafi</td><td class="nim">NIM 23031554018</td></tr>
     </table>
+    <div class="cover-lecturer">
+      Dosen Pengampu: <b>Dr. Belgis Ainatul Iza, S.Si., M.Mat.</b>
+    </div>
   </div>
 
   <div class="cover-bottom">
-    PROGRAM STUDI S1 SAINS DATA<br>
-    UNIVERSITAS NEGERI SURABAYA<br>
+    Program Studi S1 Sains Data<br>
+    Fakultas Matematika dan Ilmu Pengetahuan Alam<br>
+    Universitas Negeri Surabaya<br>
     2026
   </div>
 </section>
@@ -274,46 +406,93 @@
 
 <h2 class="subsec">1.1 Tahap 1: Masalah Penugasan Armada (Assignment Problem)</h2>
 <p>
-  Tahap 1 memasangkan empat unit paket baterai <i>i</i> &isin; {1, 2, 3, 4} (<code>Baterai_1</code> sampai <code>Baterai_4</code>) ke empat rute pengiriman <i>j</i> &isin; {1, 2, 3, 4} (<code>Rute_A</code> sampai <code>Rute_D</code>) berdasarkan biaya operasional <i>c<sub>ij</sub></i> (dalam ribu Rupiah) pada sheet <code>Matriks_Penugasan</code>.
+  Pada Tahap 1, kami memasangkan empat unit paket baterai <i>i</i> &isin; {1, 2, 3, 4} (<code>Baterai_1</code> sampai <code>Baterai_4</code>) ke empat rute pengiriman <i>j</i> &isin; {1, 2, 3, 4} (<code>Rute_A</code> sampai <code>Rute_D</code>). Biaya operasional <i>c<sub>ij</sub></i> (dalam ribu Rupiah) diambil langsung dari sheet <code>Matriks_Penugasan</code>. Variabel keputusan biner <i>x<sub>ij</sub></i> &isin; {0, 1} bernilai 1 jika <code>Baterai_i</code> melayani <code>Rute_j</code>, dan 0 jika tidak.
 </p>
-<div class="math-block">
-  <div class="math-line"><b>Variabel Keputusan (1A):</b> <i>x<sub>ij</sub></i> &isin; {0, 1}, bernilai 1 jika <code>Baterai_i</code> ditugaskan ke <code>Rute_j</code>, dan 0 jika tidak.</div>
-  <div class="math-line"><b>Fungsi Tujuan (1A):</b> min <i>Z</i><sub>1A</sub> = &sum;<sub><i>i</i>=1..4</sub> &sum;<sub><i>j</i>=1..4</sub> <i>c<sub>ij</sub> x<sub>ij</sub></i></div>
-  <div class="math-line"><b>Kendala Penugasan Satu-ke-Satu (1A):</b> &sum;<sub><i>j</i>=1..4</sub> <i>x<sub>ij</sub></i> = 1 (&forall;<i>i</i> &isin; {1..4}) dan &sum;<sub><i>i</i>=1..4</sub> <i>x<sub>ij</sub></i> = 1 (&forall;<i>j</i> &isin; {1..4}).</div>
+<div class="eq-box">
+  <div class="eq-row">
+    <div class="eq-expr">
+      min <i>Z</i><sub>1A</sub> = <span class="sigma-box"><span class="sig-top">4</span><span class="sig-sym">&sum;</span><span class="sig-bot"><i>i</i>=1</span></span> <span class="sigma-box"><span class="sig-top">4</span><span class="sig-sym">&sum;</span><span class="sig-bot"><i>j</i>=1</span></span> <i>c<sub>ij</sub> x<sub>ij</sub></i>
+    </div>
+    <div class="eq-num">(1)</div>
+  </div>
+  <div class="eq-row">
+    <div class="eq-expr">
+      <span class="sigma-box"><span class="sig-top">4</span><span class="sig-sym">&sum;</span><span class="sig-bot"><i>j</i>=1</span></span> <i>x<sub>ij</sub></i> = 1 &nbsp;(&forall;<i>i</i> &isin; {1, 2, 3, 4}), &nbsp;&nbsp;&nbsp;
+      <span class="sigma-box"><span class="sig-top">4</span><span class="sig-sym">&sum;</span><span class="sig-bot"><i>i</i>=1</span></span> <i>x<sub>ij</sub></i> = 1 &nbsp;(&forall;<i>j</i> &isin; {1, 2, 3, 4})
+    </div>
+    <div class="eq-num">(2)</div>
+  </div>
 </div>
 <p>
-  Pada <b>Bagian 1B (Skenario 3)</b>, unit <code>Baterai_2</code> menjalani perawatan darurat sehingga hanya tiga unit aktif yang tersedia (<code>Baterai_1</code>, <code>Baterai_3</code>, <code>Baterai_4</code>). Untuk mempertahankan matriks bujursangkar 4 &times; 4, baris <code>Baterai_2</code> diganti dengan satu baris semu (<code>Dummy</code>) berbiaya penalti tidak terlayani <i>c</i><sub>Dummy,<i>j</i></sub> = <i>M</i> = 500 untuk seluruh <i>j</i> &isin; {1, 2, 3, 4}, sedangkan fungsi tujuan <i>Z</i><sub>1B</sub> dan kendala satu-ke-satu tetap mengikuti struktur Bagian 1A.
+  Pada <b>Bagian 1B (Skenario 3)</b>, unit <code>Baterai_2</code> masuk perawatan darurat sehingga armada yang beroperasi tinggal tiga unit (<code>Baterai_1</code>, <code>Baterai_3</code>, dan <code>Baterai_4</code>). Agar matriks penugasan tetap bujursangkar 4 &times; 4, kami mengganti baris <code>Baterai_2</code> dengan satu baris semu (<code>Dummy</code>) berbiaya penalti <i>c</i><sub>Dummy,<i>j</i></sub> = <i>M</i> = 500 untuk seluruh rute <i>j</i>, sedangkan bentuk fungsi tujuan <i>Z</i><sub>1B</sub> dan kendala (2) tetap sama.
 </p>
 
 <h2 class="subsec">1.2 Tahap 2: Penjadwalan Penggantian &amp; Mode Pengisian Baterai (ILP)</h2>
 <p>
-  Tahap 2 memodelkan operasi unit fokus <code>Data_3</code> selama <i>T</i> = 180 siklus (<i>t</i> = 1, ..., 180). Parameter tiap siklus terdiri atas penurunan kapasitas dasar &delta;<sub><i>t</i></sub> = <i>C</i><sub><i>t</i>&minus;1</sub><sup>raw</sup> &minus; <i>C</i><sub><i>t</i></sub><sup>raw</sup> (dengan &delta;<sub>1</sub> = 0), biaya pengisian normal <i>c</i><sub><i>t</i></sub><sup>norm</sup>, biaya pengisian cepat <i>c</i><sub><i>t</i></sub><sup>fast</sup>, dan biaya penggantian baterai <i>c</i><sub><i>t</i></sub><sup>rep</sup> (ribu Rupiah), dengan penalti degradasi pengisian cepat &gamma; = 0,15% per siklus dan kapasitas awal <i>C</i><sub>0</sub> = 100%.
+  Tahap 2 memodelkan unit baterai pada sheet <code>Data_3</code> selama <i>T</i> = 180 siklus (<i>t</i> = 1, ..., 180). Tiap siklus memiliki laju penurunan kapasitas dasar &delta;<sub><i>t</i></sub> = <i>C</i><sub><i>t</i>&minus;1</sub><sup>raw</sup> &minus; <i>C</i><sub><i>t</i></sub><sup>raw</sup> (dengan &delta;<sub>1</sub> = 0), biaya pengisian normal <i>c<sub>t</sub></i><sup>norm</sup>, biaya pengisian cepat <i>c<sub>t</sub></i><sup>fast</sup>, dan biaya ganti baterai <i>c<sub>t</sub></i><sup>rep</sup> (ribu Rupiah). Kapasitas awal ditetapkan <i>C</i><sub>0</sub> = 100%, dengan penalti degradasi <i>Fast Charging</i> &gamma; = 0,15% per siklus.
 </p>
-<div class="math-block">
-  <div class="math-line"><b>Variabel Keputusan (2A):</b> <i>y<sub>t</sub></i> &isin; {0, 1} (1 jika baterai diganti pada awal siklus <i>t</i>), <i>z<sub>t</sub></i> &isin; {0, 1} (1 jika memilih <i>Fast Charging</i> pada siklus <i>t</i>, 0 jika <i>Normal Charging</i>), dan <i>C<sub>t</sub></i> &isin; [0, 100] (kapasitas efektif akhir siklus <i>t</i> dalam %).</div>
-  <div class="math-line"><b>Fungsi Tujuan (2A):</b> min <i>Z</i><sub>2</sub> = &sum;<sub><i>t</i>=1..180</sub> [ <i>c<sub>t</sub></i><sup>norm</sup>(1 &minus; <i>z<sub>t</sub></i>) + <i>c<sub>t</sub></i><sup>fast</sup> <i>z<sub>t</sub></i> + <i>c<sub>t</sub></i><sup>rep</sup> <i>y<sub>t</sub></i> ]</div>
-  <div class="math-line"><b>Linearisasi Dinamika Kapasitas (Big-<i>M</i>, <i>M</i> = 100):</b></div>
-  <div class="math-line">&bull; <i>C<sub>t</sub></i> &le; <i>C</i><sub><i>t</i>&minus;1</sub> &minus; &delta;<sub><i>t</i></sub> &minus; 0,15 <i>z<sub>t</sub></i> + 100 <i>y<sub>t</sub></i>, &nbsp; <i>C<sub>t</sub></i> &ge; <i>C</i><sub><i>t</i>&minus;1</sub> &minus; &delta;<sub><i>t</i></sub> &minus; 0,15 <i>z<sub>t</sub></i> &minus; 100 <i>y<sub>t</sub></i> &nbsp; (&forall;<i>t</i> = 1..180)</div>
-  <div class="math-line">&bull; <i>C<sub>t</sub></i> &le; 100 dan <i>C<sub>t</sub></i> &ge; 100 <i>y<sub>t</sub></i> (memastikan kapasitas tepat ter-reset ke 100% saat <i>y<sub>t</sub></i> = 1)</div>
-  <div class="math-line"><b>Kendala Operasional (2A):</b></div>
-  <div class="math-line">&bull; Batas aman kapasitas: <i>C<sub>t</sub></i> &ge; 70 (&forall;<i>t</i> = 1..180)</div>
-  <div class="math-line">&bull; Kuota penggantian baterai: &sum;<sub><i>t</i>=1..180</sub> <i>y<sub>t</sub></i> &le; 2</div>
-  <div class="math-line">&bull; Kuota <i>Fast Charging</i>: &sum;<sub><i>t</i>=1..180</sub> <i>z<sub>t</sub></i> &le; &lfloor;0,40 &times; 180&rfloor; = 72</div>
+<p>
+  Kami mendefinisikan tiga variabel per siklus: <i>y<sub>t</sub></i> &isin; {0, 1} bernilai 1 jika baterai diganti pada awal siklus <i>t</i>, <i>z<sub>t</sub></i> &isin; {0, 1} bernilai 1 jika menggunakan <i>Fast Charging</i> (0 jika <i>Normal Charging</i>), serta <i>C<sub>t</sub></i> &isin; [0, 100] sebagai kapasitas efektif baterai (%) pada akhir siklus <i>t</i>.
+</p>
+<div class="eq-box">
+  <div class="eq-row">
+    <div class="eq-expr">
+      min <i>Z</i><sub>2</sub> = <span class="sigma-box"><span class="sig-top">180</span><span class="sig-sym">&sum;</span><span class="sig-bot"><i>t</i>=1</span></span> &nbsp;[ <i>c<sub>t</sub></i><sup>norm</sup>(1 &minus; <i>z<sub>t</sub></i>) + <i>c<sub>t</sub></i><sup>fast</sup> <i>z<sub>t</sub></i> + <i>c<sub>t</sub></i><sup>rep</sup> <i>y<sub>t</sub></i> ]
+    </div>
+    <div class="eq-num">(3)</div>
+  </div>
+  <div class="eq-row">
+    <div class="eq-expr">
+      <i>C<sub>t</sub></i> =
+      <span class="cases-wrap">
+        <span class="cases-brace">&#123;</span>
+        <span class="cases-lines">
+          <span>100, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; jika <i>y<sub>t</sub></i> = 1</span>
+          <span><i>C</i><sub><i>t</i>&minus;1</sub> &minus; &delta;<sub><i>t</i></sub> &minus; 0,15 <i>z<sub>t</sub></i>, &nbsp;&nbsp;&nbsp; jika <i>y<sub>t</sub></i> = 0</span>
+        </span>
+      </span>
+    </div>
+    <div class="eq-num">(4)</div>
+  </div>
+  <div class="eq-row">
+    <div class="eq-expr-left">
+      <b>Linearisasi Big-<i>M</i> (<i>M</i> = 100) untuk (4):</b>
+      <i>C<sub>t</sub></i> &le; <i>C</i><sub><i>t</i>&minus;1</sub> &minus; &delta;<sub><i>t</i></sub> &minus; 0,15 <i>z<sub>t</sub></i> + 100 <i>y<sub>t</sub></i>, &nbsp;
+      <i>C<sub>t</sub></i> &ge; <i>C</i><sub><i>t</i>&minus;1</sub> &minus; &delta;<sub><i>t</i></sub> &minus; 0,15 <i>z<sub>t</sub></i> &minus; 100 <i>y<sub>t</sub></i>, &nbsp;
+      <i>C<sub>t</sub></i> &le; 100, &nbsp; dan &nbsp; <i>C<sub>t</sub></i> &ge; 100 <i>y<sub>t</sub></i>.
+    </div>
+    <div class="eq-num">(5)</div>
+  </div>
+  <div class="eq-row">
+    <div class="eq-expr-left">
+      <b>Kendala Operasional (2A):</b> &nbsp;
+      <i>C<sub>t</sub></i> &ge; 70 (&forall;<i>t</i>), &nbsp;&nbsp;
+      <span class="sigma-box"><span class="sig-top">180</span><span class="sig-sym">&sum;</span><span class="sig-bot"><i>t</i>=1</span></span> <i>y<sub>t</sub></i> &le; 2, &nbsp;&nbsp;
+      <span class="sigma-box"><span class="sig-top">180</span><span class="sig-sym">&sum;</span><span class="sig-bot"><i>t</i>=1</span></span> <i>z<sub>t</sub></i> &le; <span class="math-sym">&lfloor;</span>0,40 &times; 180<span class="math-sym">&rfloor;</span> = 72.
+    </div>
+    <div class="eq-num">(6)</div>
+  </div>
 </div>
 <p>
-  Pada <b>Bagian 2B (Skenario 3)</b>, dua kendala tambahan diberlakukan pada model 2A:
+  Pada <b>Bagian 2B (Skenario 3)</b>, kami menambahkan dua kendala jadwal bengkel dan kapasitas gardu:
 </p>
-<ul>
-  <li>Pembatasan jadwal bengkel kelipatan 15 siklus: <i>y<sub>t</sub></i> = 0 untuk seluruh <i>t</i> &notin; {15, 30, 45, ..., 180}.</li>
-  <li>Larangan <i>Fast Charging</i> pada dua siklus berturut-turut: <i>z<sub>t</sub></i> + <i>z</i><sub><i>t</i>+1</sub> &le; 1 untuk seluruh <i>t</i> = 1, ..., 179.</li>
-</ul>
+<div class="eq-box">
+  <div class="eq-row">
+    <div class="eq-expr">
+      <i>y<sub>t</sub></i> = 0 &nbsp;(&forall;<i>t</i> &notin; {15, 30, 45, ..., 180}), &nbsp;&nbsp;&nbsp;
+      <i>z<sub>t</sub></i> + <i>z</i><sub><i>t</i>+1</sub> &le; 1 &nbsp;(&forall;<i>t</i> = 1, ..., 179)
+    </div>
+    <div class="eq-num">(7)</div>
+  </div>
+</div>
 
 <h1 class="sec">Bab II. Hasil Komputasi dan Analisis Sensitivitas</h1>
 
 <h2 class="subsec">2.1 Hasil Tahap 1 dan Verifikasi Metode Hungarian</h2>
 <p>
-  Penyelesaian dengan <code>scipy.optimize.linear_sum_assignment</code> dan verifikasi reduksi baris-kolom Metode Hungarian sama-sama menghasilkan total biaya minimum <b><i>Z</i><sub>1A</sub> = 750</b> ribu Rupiah pada kondisi normal dan <b><i>Z</i><sub>1B</sub> = 975</b> ribu Rupiah pada Skenario 3. Selisih biaya akibat gangguan adalah <b>&Delta;<i>Z</i><sub>1</sub> = +225</b> ribu Rupiah (naik <b>30,00%</b>).
+  Kami menyelesaikan model Tahap 1 dengan <code>scipy.optimize.linear_sum_assignment</code> dan memverifikasi setiap langkahnya lewat reduksi baris-kolom Metode Hungarian. Kedua cara memberikan hasil sama persis: biaya minimum <b><i>Z</i><sub>1A</sub> = 750</b> ribu Rupiah pada kondisi normal dan <b><i>Z</i><sub>1B</sub> = 975</b> ribu Rupiah pada Skenario 3, naik <b>&Delta;<i>Z</i><sub>1</sub> = +225</b> ribu Rupiah (<b>+30,00%</b>).
 </p>
+<div class="tbl-cap">Tabel 1. Perbandingan Alokasi Optimal dan Biaya Penugasan Armada (Tahap 1A vs Tahap 1B)</div>
 <table class="data-tbl">
   <thead>
     <tr>
@@ -335,20 +514,21 @@
   </tbody>
 </table>
 <p>
-  Pada matriks tereduksi akhir 1A, terdapat empat kombinasi solusi optimal alternatif dengan total biaya identik 750 (pasangan {<code>Baterai_1</code>, <code>Baterai_3</code>} dapat bertukar antara <code>Rute_C</code> dan <code>Rute_D</code>, serta {<code>Baterai_2</code>, <code>Baterai_4</code>} dapat bertukar antara <code>Rute_A</code> dan <code>Rute_B</code> karena selisih biaya antar-rute pada kedua pasang tersebut sama). Pada 1B, hal serupa terjadi antara <code>Baterai_1</code> dan <code>Baterai_4</code> pada <code>Rute_A</code> dan <code>Rute_B</code> (total tetap 975).
+  Jika dilihat pada matriks akhir Bagian 1A, terdapat empat kombinasi pasangan optimal bernilai total 750 karena selisih biaya antarrute pada pasangan {<code>Baterai_1</code>, <code>Baterai_3</code>} di <code>Rute_C</code>/<code>Rute_D</code> dan pasangan {<code>Baterai_2</code>, <code>Baterai_4</code>} di <code>Rute_A</code>/<code>Rute_B</code> bernilai sama. Pola serupa muncul di Bagian 1B antara <code>Baterai_1</code> dan <code>Baterai_4</code> pada <code>Rute_A</code> dan <code>Rute_B</code> dengan total biaya tetap 975.
 </p>
 <p>
-  Secara operasional, ketika <code>Baterai_2</code> keluar dari layanan, model mengorbankan <code>Rute_D (Berat)</code> kepada baris <code>Dummy</code> (penalti 500). Keputusan ini meminimalkan kerugian karena biaya layanan <code>Rute_D</code> oleh unit aktif berkisar 245 sampai 275, sedangkan selisih penalti bersih jika <code>Dummy</code> ditempatkan di <code>Rute_A</code> (500 &minus; 120 = 380) jauh lebih besar dibanding selisih pada <code>Rute_D</code> (500 &minus; 260 = 240). Tiga unit aktif otomatis mengisi rute berbiaya lebih rendah (<code>Rute_A</code>, <code>Rute_B</code>, <code>Rute_C</code>) dengan jumlah biaya riil 475 ribu Rupiah.
+  Ketika <code>Baterai_2</code> masuk perawatan darurat, model memilih melepaskan <code>Rute_D (Berat)</code> ke baris <code>Dummy</code> (penalti 500) dan mengisi <code>Rute_A</code>, <code>Rute_B</code>, serta <code>Rute_C</code> dengan total biaya riil 475 ribu Rupiah. Mengorbankan <code>Rute_D</code> memberi kerugian terkecil karena biaya layanan unit aktif di <code>Rute_D</code> sudah tinggi (245 sampai 275), sehingga selisih penalti bersihnya (500 &minus; 260 = 240) jauh lebih rendah daripada membuang <code>Rute_A</code> (500 &minus; 120 = 380).
 </p>
 
-<p class="mat-group-title"><b>Ringkasan Langkah Reduksi Metode Hungarian: Bagian 1A (Kondisi Normal)</b></p><div class="matrix-grid"><div class="matrix-box"><div class="matrix-cap">1. Matriks Awal (<i>c<sub>ij</sub></i>)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>120</td><td>155</td><td>210</td><td>260</td></tr><tr><th>Baterai_2</th><td>135</td><td>170</td><td>240</td><td>295</td></tr><tr><th>Baterai_3</th><td>110</td><td>145</td><td>195</td><td>245</td></tr><tr><th>Baterai_4</th><td>125</td><td>160</td><td>225</td><td>275</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">2. Reduksi Baris (min: 120, 135, 110, 125)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td>35</td><td>90</td><td>140</td></tr><tr><th>Baterai_2</th><td>0</td><td>35</td><td>105</td><td>160</td></tr><tr><th>Baterai_3</th><td>0</td><td>35</td><td>85</td><td>135</td></tr><tr><th>Baterai_4</th><td>0</td><td>35</td><td>100</td><td>150</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">3. Reduksi Kolom (min: 0, 35, 85, 135)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td>0</td><td>5</td><td>5</td></tr><tr><th>Baterai_2</th><td>0</td><td>0</td><td>20</td><td>25</td></tr><tr><th>Baterai_3</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>Baterai_4</th><td>0</td><td>0</td><td>15</td><td>15</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">4. Akhir (3 garis, &theta; = 5)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td>0</td><td class="hl-cell">0</td><td>0</td></tr><tr><th>Baterai_2</th><td>0</td><td class="hl-cell">0</td><td>15</td><td>20</td></tr><tr><th>Baterai_3</th><td>5</td><td>5</td><td>0</td><td class="hl-cell">0</td></tr><tr><th>Baterai_4</th><td class="hl-cell">0</td><td>0</td><td>10</td><td>10</td></tr></tbody></table></div></div>
-<p class="mat-group-title"><b>Ringkasan Langkah Reduksi Metode Hungarian: Bagian 1B (Skenario 3, Dummy M = 500)</b></p><div class="matrix-grid"><div class="matrix-box"><div class="matrix-cap">1. Matriks Awal Skenario 3 (M = 500)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>120</td><td>155</td><td>210</td><td>260</td></tr><tr><th>Baterai_3</th><td>110</td><td>145</td><td>195</td><td>245</td></tr><tr><th>Baterai_4</th><td>125</td><td>160</td><td>225</td><td>275</td></tr><tr><th>Dummy</th><td>500</td><td>500</td><td>500</td><td>500</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">2. Reduksi Baris (min: 120, 110, 125, 500)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td>35</td><td>90</td><td>140</td></tr><tr><th>Baterai_3</th><td>0</td><td>35</td><td>85</td><td>135</td></tr><tr><th>Baterai_4</th><td>0</td><td>35</td><td>100</td><td>150</td></tr><tr><th>Dummy</th><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">3. Iterasi 1 (2 garis, &theta; = 35)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td>0</td><td>55</td><td>105</td></tr><tr><th>Baterai_3</th><td>0</td><td>0</td><td>50</td><td>100</td></tr><tr><th>Baterai_4</th><td>0</td><td>0</td><td>65</td><td>115</td></tr><tr><th>Dummy</th><td>35</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">4. Akhir (3 garis, &theta; = 50)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td class="hl-cell">0</td><td>5</td><td>55</td></tr><tr><th>Baterai_3</th><td>0</td><td>0</td><td class="hl-cell">0</td><td>50</td></tr><tr><th>Baterai_4</th><td class="hl-cell">0</td><td>0</td><td>15</td><td>65</td></tr><tr><th>Dummy</th><td>85</td><td>50</td><td>0</td><td class="hl-cell">0</td></tr></tbody></table></div></div>
+<p class="mat-group-title"><b>Langkah Reduksi Metode Hungarian pada Bagian 1A (Kondisi Normal)</b></p><div class="matrix-grid"><div class="matrix-box"><div class="matrix-cap">1. Matriks Awal (<i>c<sub>ij</sub></i>)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>120</td><td>155</td><td>210</td><td>260</td></tr><tr><th>Baterai_2</th><td>135</td><td>170</td><td>240</td><td>295</td></tr><tr><th>Baterai_3</th><td>110</td><td>145</td><td>195</td><td>245</td></tr><tr><th>Baterai_4</th><td>125</td><td>160</td><td>225</td><td>275</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">2. Reduksi Baris (min: 120, 135, 110, 125)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td>35</td><td>90</td><td>140</td></tr><tr><th>Baterai_2</th><td>0</td><td>35</td><td>105</td><td>160</td></tr><tr><th>Baterai_3</th><td>0</td><td>35</td><td>85</td><td>135</td></tr><tr><th>Baterai_4</th><td>0</td><td>35</td><td>100</td><td>150</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">3. Reduksi Kolom (min: 0, 35, 85, 135)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td>0</td><td>5</td><td>5</td></tr><tr><th>Baterai_2</th><td>0</td><td>0</td><td>20</td><td>25</td></tr><tr><th>Baterai_3</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>Baterai_4</th><td>0</td><td>0</td><td>15</td><td>15</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">4. Akhir (3 garis, &theta; = 5)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td>0</td><td class="hl-cell">0</td><td>0</td></tr><tr><th>Baterai_2</th><td>0</td><td class="hl-cell">0</td><td>15</td><td>20</td></tr><tr><th>Baterai_3</th><td>5</td><td>5</td><td>0</td><td class="hl-cell">0</td></tr><tr><th>Baterai_4</th><td class="hl-cell">0</td><td>0</td><td>10</td><td>10</td></tr></tbody></table></div></div>
+<p class="mat-group-title"><b>Langkah Reduksi Metode Hungarian pada Bagian 1B (Skenario 3, Dummy M = 500)</b></p><div class="matrix-grid"><div class="matrix-box"><div class="matrix-cap">1. Matriks Awal Skenario 3 (<i>M</i> = 500)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>120</td><td>155</td><td>210</td><td>260</td></tr><tr><th>Baterai_3</th><td>110</td><td>145</td><td>195</td><td>245</td></tr><tr><th>Baterai_4</th><td>125</td><td>160</td><td>225</td><td>275</td></tr><tr><th>Dummy</th><td>500</td><td>500</td><td>500</td><td>500</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">2. Reduksi Baris (min: 120, 110, 125, 500)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td>35</td><td>90</td><td>140</td></tr><tr><th>Baterai_3</th><td>0</td><td>35</td><td>85</td><td>135</td></tr><tr><th>Baterai_4</th><td>0</td><td>35</td><td>100</td><td>150</td></tr><tr><th>Dummy</th><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">3. Iterasi 1 (2 garis, &theta; = 35)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td>0</td><td>55</td><td>105</td></tr><tr><th>Baterai_3</th><td>0</td><td>0</td><td>50</td><td>100</td></tr><tr><th>Baterai_4</th><td>0</td><td>0</td><td>65</td><td>115</td></tr><tr><th>Dummy</th><td>35</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div><div class="matrix-box"><div class="matrix-cap">4. Akhir (3 garis, &theta; = 50)</div><table class="mat-tbl"><thead><tr><th>Unit / Rute</th><th>Rute_A</th><th>Rute_B</th><th>Rute_C</th><th>Rute_D</th></tr></thead><tbody><tr><th>Baterai_1</th><td>0</td><td class="hl-cell">0</td><td>5</td><td>55</td></tr><tr><th>Baterai_3</th><td>0</td><td>0</td><td class="hl-cell">0</td><td>50</td></tr><tr><th>Baterai_4</th><td class="hl-cell">0</td><td>0</td><td>15</td><td>65</td></tr><tr><th>Dummy</th><td>85</td><td>50</td><td>0</td><td class="hl-cell">0</td></tr></tbody></table></div></div>
 
 <div class="page-break"></div>
 <h2 class="subsec">2.2 Hasil Tahap 2 (ILP) dan Analisis Sensitivitas Skenario 3</h2>
 <p>
-  Kedua model ILP untuk <code>Data_3</code> (180 siklus) diselesaikan hingga optimal global menggunakan <code>scipy.optimize.milp</code> (solver HiGHS) dan seluruh kendala diverifikasi bernilai benar. Ringkasan kuantitatif Bagian 2A dan 2B disajikan pada tabel berikut.
+  Model ILP pada sheet <code>Data_3</code> (180 siklus) kami selesaikan hingga optimal global menggunakan <code>scipy.optimize.milp</code> (solver HiGHS), lalu seluruh kendala pada persamaan (4) hingga (7) kami uji ulang secara numerik. Tabel 2 merangkum keputusan dan rincian biaya kedua skenario.
 </p>
+<div class="tbl-cap">Tabel 2. Perbandingan Keputusan Optimal dan Rincian Biaya Siklus Hidup (Bagian 2A vs Bagian 2B)</div>
 <table class="data-tbl">
   <thead>
     <tr>
@@ -377,30 +557,31 @@
 </div>
 
 <p>
-  Pada <code>Data_3</code>, tarif <i>Fast Charging</i> lebih murah daripada <i>Normal Charging</i> di seluruh horizon (selisih hemat 12,96 ribu Rupiah pada <i>t</i> = 1 hingga 15,58 ribu Rupiah pada <i>t</i> = 180). Karena itu, kedua skenario memanfaatkan seluruh kuota 72 siklus <i>Fast Charging</i> (40,00%) dan hanya melakukan 1 kali penggantian baterai meski kuota mengizinkan 2 kali. Pada kondisi normal (2A), penggantian di <i>t</i> = 80 dipilih karena degradasi dasar pasca-penggantian (<i>t</i> = 81..180) sebesar 25,94% menyisakan margin 4,06% di atas batas aman 70%, cukup untuk menampung 27 penalti <i>Fast Charging</i> (4,05%) dengan kapasitas akhir tepat 70,01%.
+  Pada <code>Data_3</code>, tarif <i>Fast Charging</i> selalu lebih murah daripada <i>Normal Charging</i> sepanjang 180 siklus, dengan selisih hemat 12,96 ribu Rupiah di <i>t</i> = 1 sampai 15,58 ribu Rupiah di <i>t</i> = 180. Karena itulah kedua skenario menghabiskan penuh kuota 72 siklus <i>Fast Charging</i> (40,00%) dan cukup mengganti baterai 1 kali saja meski kuota mengizinkan 2 kali. Pada kondisi normal (2A), penggantian jatuh di <i>t</i> = 80 karena degradasi dasar sesudah ganti (<i>t</i> = 81..180) sebesar 25,94% masih menyisakan ruang 4,06% di atas batas aman 70%, cukup untuk menanggung 27 penalti <i>Fast Charging</i> (4,05%) hingga kapasitas akhir berhenti di 70,01%.
 </p>
 <p>
-  Pada Skenario 3 (2B), siklus <i>t</i> = 80 terlarang karena bukan kelipatan 15. Alih-alih memajukan penggantian ke <i>t</i> = 75, solver menggeser penggantian ke <b><i>t</i> = 90</b>. Jika penggantian dimajukan ke <i>t</i> = 75, degradasi dasar pada <i>t</i> = 76..180 mencapai 27,11%, sehingga margin kapasitas di atas 70% menyusut menjadi 2,89% dan hanya cukup untuk 19 siklus <i>Fast Charging</i> setelah <i>t</i> = 75 (total 57 siklus <i>Fast Charging</i>: 37 siklus sebelum <i>t</i> = 75 dan 20 siklus mulai <i>t</i> = 75, dengan total biaya 9.305,96 ribu Rupiah atau lebih mahal 161,61 ribu Rupiah dibanding <i>t</i> = 90). Sebaliknya, menggeser penggantian ke <i>t</i> = 90 memangkas degradasi pasca-penggantian menjadi 24,04%, sehingga 40 siklus <i>Fast Charging</i> dapat ditempatkan pada paruh kedua dan total kuota 72 siklus tetap terpenuhi.
+  Di Skenario 3 (2B), siklus <i>t</i> = 80 tertutup karena bengkel hanya buka tiap kelipatan 15 siklus. Mengapa solver menggeser penggantian ke <b><i>t</i> = 90</b> alih-alih memajukannya ke <i>t</i> = 75? Kami menguji simulasi paksa di <i>t</i> = 75 dan menemukan bahwa degradasi dasar pada <i>t</i> = 76..180 mencapai 27,11%, sehingga sisa ruang di atas batas 70% menyusut menjadi 2,89% atau hanya cukup untuk 19 siklus <i>Fast Charging</i> sesudah <i>t</i> = 75. Bersama batas anti-konsekutif di paruh awal (37 siklus), total <i>Fast Charging</i> jika mengganti di <i>t</i> = 75 turun menjadi 57 siklus dengan biaya 9.305,96 ribu Rupiah, lebih mahal 161,61 ribu Rupiah dibanding <i>t</i> = 90. Sebaliknya, menunda penggantian ke <i>t</i> = 90 memangkas degradasi dasar paruh kedua menjadi 24,04% sehingga kuota penuh 72 siklus tetap terpakai (32 sebelum <i>t</i> = 90 dan 40 mulai <i>t</i> = 90).
 </p>
 <p>
-  Secara finansial, pembatasan bengkel dan larangan pengisian cepat berurutan menaikkan total biaya sebesar <b>&Delta;<i>Z</i><sub>2</sub> = +89,46 ribu Rupiah</b> (+0,99%). Kenaikan ini terutama bersumber dari tarif penggantian yang lebih mahal saat baterai diganti pada <i>t</i> = 90 dibanding <i>t</i> = 80 (<i>c</i><sub>90</sub><sup>rep</sup> &minus; <i>c</i><sub>80</sub><sup>rep</sup> = 2.018,90 &minus; 1.951,15 = +67,75 ribu Rupiah), ditambah selisih komposisi tarif pengisian akibat pergeseran 12 slot <i>Fast Charging</i> ke paruh kedua (+32,00 &minus; 10,29 = +21,71 ribu Rupiah).
+  Dari perhitungan kami, aturan Skenario 3 menaikkan total biaya sebesar <b>&Delta;<i>Z</i><sub>2</sub> = +89,46 ribu Rupiah</b> (+0,99%). Tambahan biaya ini terutama berasal dari naiknya tarif penggantian baterai dari <i>t</i> = 80 ke <i>t</i> = 90 sebesar 2.018,90 &minus; 1.951,15 = +67,75 ribu Rupiah, ditambah selisih biaya pengisian sebesar +32,00 &minus; 10,29 = +21,71 ribu Rupiah akibat bergesernya 12 slot <i>Fast Charging</i> ke siklus akhir yang bertarif sedikit lebih tinggi.
 </p>
 
 <h1 class="sec">Bab III. Kesimpulan</h1>
 <p>
-  Optimasi dua tahap pada Kelompok 11 menunjukkan bahwa gangguan operasional Skenario 3 meningkatkan biaya pada kedua tahap, tetapi tidak mengubah kapasitas penggunaan <i>Fast Charging</i> secara keseluruhan. Pada Tahap 1, absennya <code>Baterai_2</code> menaikkan biaya penugasan dari <i>Z</i><sub>1A</sub> = 750 menjadi <i>Z</i><sub>1B</sub> = 975 ribu Rupiah (&Delta;<i>Z</i><sub>1</sub> = +225 ribu Rupiah atau +30,00%) karena <code>Rute_D (Berat)</code> tidak dapat dilayani oleh armada tersisa. Pada Tahap 2 (<code>Data_3</code>), aturan bengkel kelipatan 15 siklus menggeser penggantian tunggal dari <i>t</i> = 80 (<i>Z</i><sub>2A</sub> = 9.054,89 ribu Rupiah) ke <i>t</i> = 90 (<i>Z</i><sub>2B</sub> = 9.144,35 ribu Rupiah), sehingga menimbulkan tambahan biaya siklus hidup &Delta;<i>Z</i><sub>2</sub> = +89,46 ribu Rupiah (+0,99%) sambil tetap menjaga kapasitas akhir di atas ambang 70% (70,11%) dan kuota <i>Fast Charging</i> pada 72 siklus (40,00%).
+  Dari hasil optimasi dua tahap untuk Kelompok 11, aturan Skenario 3 menaikkan biaya pada kedua tahap tanpa mengurangi pemanfaatan kuota <i>Fast Charging</i>. Pada Tahap 1, absennya <code>Baterai_2</code> menaikkan biaya penugasan dari <i>Z</i><sub>1A</sub> = 750 menjadi <i>Z</i><sub>1B</sub> = 975 ribu Rupiah (&Delta;<i>Z</i><sub>1</sub> = +225 ribu Rupiah atau +30,00%) karena <code>Rute_D (Berat)</code> tidak dapat terlayani oleh tiga baterai tersisa. Pada Tahap 2 (<code>Data_3</code>), pembatasan jadwal bengkel kelipatan 15 siklus menggeser penggantian baterai dari <i>t</i> = 80 (<i>Z</i><sub>2A</sub> = 9.054,89 ribu Rupiah) ke <i>t</i> = 90 (<i>Z</i><sub>2B</sub> = 9.144,35 ribu Rupiah) dengan tambahan biaya &Delta;<i>Z</i><sub>2</sub> = +89,46 ribu Rupiah (+0,99%), sementara kapasitas akhir tetap aman di 70,11% dan <i>Fast Charging</i> tetap 72 siklus (40,00%).
 </p>
 <p>
-  Sebagai rekomendasi operasional, manajemen disarankan menyiapkan unit cadangan atau kontrak sewa baterai khusus rute berat selama periode perawatan darurat apabila biaya pengadaan sementara di bawah selisih penalti bersih <i>M</i> &minus; <i>c</i><sub><i>i</i>,4</sub> = 225 hingga 255 ribu Rupiah agar <code>Rute_D</code> tetap beroperasi. Untuk penjadwalan pengisian baterai tipe <code>Data_3</code> di bawah aturan gardu anti-konsekutif dan bengkel 15-siklus, penggantian sebaiknya dijadwalkan pada <i>t</i> = 90 (bukan <i>t</i> = 75) dengan pola <i>Fast Charging</i> selang-seling yang lebih padat setelah penggantian (40 siklus pada <i>t</i> = 90..180) guna menjaga penghematan tarif pengisian tanpa melanggar batas aman kapasitas 70%.
+  Untuk menekan penalti rute tidak terlayani saat perawatan darurat, pengelola armada sebaiknya menyiapkan unit sewa sementara untuk <code>Rute_D</code> selama biaya sewanya di bawah selisih penalti bersih <i>M</i> &minus; <i>c</i><sub><i>i</i>,4</sub>, yakni 225 sampai 255 ribu Rupiah. Untuk pengelolaan baterai tipe <code>Data_3</code> di bawah jadwal bengkel 15-siklus dan gardu anti-konsekutif, penggantian lebih hemat ditempatkan pada <i>t</i> = 90 daripada <i>t</i> = 75 dengan pengisian cepat selang-seling yang lebih rapat setelah penggantian (40 siklus pada <i>t</i> = 90..180).
 </p>
 
 <div class="page-break"></div>
 <h1 class="sec">Lampiran 1. Tabel Kontribusi Pembagian Tugas Kelompok</h1>
-<p><b>Keterangan Identitas Anggota Kelompok 11 (2 Anggota):</b></p>
+<p><b>Identitas Anggota Kelompok 11 (2 Anggota):</b></p>
 <ul>
   <li><b>Agt. 1</b> : Muhammad Radifan Asyauri (NIM: 23031554114)</li>
   <li><b>Agt. 2</b> : Moch Akbar Hanafi (NIM: 23031554018)</li>
 </ul>
+<div class="tbl-cap">Tabel 3. Pembagian Tugas dan Persentase Kontribusi Anggota Kelompok 11</div>
 <table class="data-tbl">
   <thead>
     <tr>
@@ -415,7 +596,7 @@
     <tr><td>1</td><td>Formulasi Model Matematis (Tahap 1 &amp; 2)</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
     <tr><td>2</td><td>Pemrograman Python (Solver ILP &amp; Visualisasi)</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
     <tr><td>3</td><td>Eksperimen Skenario &amp; Analisis Sensitivitas</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
-    <tr><td>4</td><td>Penyusunan Laporan (Bab I&ndash;III &amp; Lampiran)</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
+    <tr><td>4</td><td>Penyusunan Laporan (Bab I sampai III &amp; Lampiran)</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
     <tr><td>5</td><td>Verifikasi Numerik &amp; Pemeriksaan Akhir Kode</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
     <tr class="tot-row">
       <td colspan="2">Rata-Rata Kontribusi Keseluruhan per Anggota</td>
@@ -425,481 +606,11 @@
     </tr>
   </tbody>
 </table>
-<p class="note-small">Catatan: Kelompok 11 pada kelas ini beranggotakan 2 orang, sehingga kolom kontribusi disesuaikan untuk Agt. 1 dan Agt. 2 dengan jumlah tiap baris dan rata-rata keseluruhan tepat 100%.</p>
+<p class="note-small">Catatan: Kelompok 11 beranggotakan 2 orang, sehingga kolom kontribusi disesuaikan untuk Agt. 1 dan Agt. 2 dengan jumlah tiap baris dan rata-rata keseluruhan tepat 100%.</p>
 
 <div class="page-break"></div>
 <h1 class="sec">Lampiran 2. Kode Sumber Python (<code>optimasi_ev_kelompok11.py</code>)</h1>
-<pre class="code-box">&quot;&quot;&quot;Optimasi Armada &amp; Penjadwalan Baterai EV - Kelompok 11 (Data_3, Skenario 3).&quot;&quot;&quot;
-
-from pathlib import Path
-import json
-import math
-import os
-
-os.environ.setdefault(&quot;MPLCONFIGDIR&quot;, &quot;/tmp/mpl_cache&quot;)
-
-import numpy as np
-import openpyxl
-import matplotlib
-matplotlib.use(&quot;Agg&quot;)
-import matplotlib.pyplot as plt
-from scipy import sparse
-from scipy.optimize import Bounds, LinearConstraint, linear_sum_assignment, milp
-
-
-BASE_DIR = Path(__file__).resolve().parent
-DATA_FILE = BASE_DIR / &quot;Dataset_Optimasi_EV.xlsx&quot;
-OUT_DIR = BASE_DIR / &quot;output&quot;
-
-BATTERIES = [&quot;Baterai_1&quot;, &quot;Baterai_2&quot;, &quot;Baterai_3&quot;, &quot;Baterai_4&quot;]
-ROUTES = [&quot;Rute_A (Ringan)&quot;, &quot;Rute_B (Menengah)&quot;, &quot;Rute_C (Jarak Jauh)&quot;, &quot;Rute_D (Berat)&quot;]
-GAMMA_FAST = 0.15
-CAP_MIN = 70.0
-CAP_MAX = 100.0
-BIG_M = 100.0
-MAX_REPLACEMENTS = 2
-FAST_SHARE_LIMIT = 0.40
-DUMMY_PENALTY = 500.0
-WORKSHOP_INTERVAL = 15
-
-
-def load_dataset(path: Path) -&gt; tuple[np.ndarray, dict[str, np.ndarray]]:
-    wb = openpyxl.load_workbook(path, data_only=True)
-
-    ws1 = wb[&quot;Matriks_Penugasan&quot;]
-    cost_rows = []
-    for row in ws1.iter_rows(min_row=13, max_row=16, min_col=2, max_col=5, values_only=True):
-        cost_rows.append([float(v) for v in row])
-    cost_matrix = np.array(cost_rows, dtype=float)
-
-    ws3 = wb[&quot;Data_3&quot;]
-    rows = list(ws3.iter_rows(min_row=2, values_only=True))
-    rows = [r for r in rows if r[0] is not None]
-    data3 = {
-        &quot;t&quot;: np.array([int(r[0]) for r in rows], dtype=int),
-        &quot;c_raw&quot;: np.array([float(r[1]) for r in rows], dtype=float),
-        &quot;delta&quot;: np.array([float(r[2]) for r in rows], dtype=float),
-        &quot;c_norm&quot;: np.array([float(r[3]) for r in rows], dtype=float),
-        &quot;c_fast&quot;: np.array([float(r[4]) for r in rows], dtype=float),
-        &quot;c_rep&quot;: np.array([float(r[5]) for r in rows], dtype=float),
-    }
-    return cost_matrix, data3
-
-
-def _min_line_cover(zero_mask: np.ndarray) -&gt; tuple[np.ndarray, np.ndarray, list[tuple[int, int]]]:
-    &quot;&quot;&quot;Cari penutup baris-kolom minimum menggunakan teorema Konig (max bipartite matching).&quot;&quot;&quot;
-    n = zero_mask.shape[0]
-    match_col = [-1] * n
-
-    def bpm(u: int, seen: list[bool]) -&gt; bool:
-        for v in range(n):
-            if zero_mask[u, v] and not seen[v]:
-                seen[v] = True
-                if match_col[v] == -1 or bpm(match_col[v], seen):
-                    match_col[v] = u
-                    return True
-        return False
-
-    for u in range(n):
-        bpm(u, [False] * n)
-
-    row_matched = [False] * n
-    for v, u in enumerate(match_col):
-        if u != -1:
-            row_matched[u] = True
-
-    marked_rows = [not row_matched[i] for i in range(n)]
-    marked_cols = [False] * n
-    changed = True
-    while changed:
-        changed = False
-        for i in range(n):
-            if marked_rows[i]:
-                for j in range(n):
-                    if zero_mask[i, j] and not marked_cols[j]:
-                        marked_cols[j] = True
-                        changed = True
-        for j in range(n):
-            if marked_cols[j] and match_col[j] != -1 and not marked_rows[match_col[j]]:
-                marked_rows[match_col[j]] = True
-                changed = True
-
-    covered_rows = np.array([not m for m in marked_rows], dtype=bool)
-    covered_cols = np.array(marked_cols, dtype=bool)
-    matching = [(u, v) for v, u in enumerate(match_col) if u != -1]
-    return covered_rows, covered_cols, matching
-
-
-def hungarian_trace(cost: np.ndarray) -&gt; dict:
-    &quot;&quot;&quot;Jalankan reduksi baris-kolom Metode Hungarian dan catat tiap langkahnya.&quot;&quot;&quot;
-    mat = cost.astype(float).copy()
-    row_mins = mat.min(axis=1, keepdims=True)
-    after_row = mat - row_mins
-
-    col_mins = after_row.min(axis=0, keepdims=True)
-    after_col = after_row - col_mins
-
-    work = after_col.copy()
-    adjustments = []
-    n = work.shape[0]
-
-    while True:
-        zero_mask = np.isclose(work, 0.0, atol=1e-9)
-        cov_r, cov_c, matching = _min_line_cover(zero_mask)
-        line_count = int(cov_r.sum() + cov_c.sum())
-        if line_count == n and len(matching) == n:
-            break
-        uncovered = work[np.ix_(~cov_r, ~cov_c)]
-        theta = float(uncovered.min())
-        for i in range(n):
-            for j in range(n):
-                if not cov_r[i] and not cov_c[j]:
-                    work[i, j] -= theta
-                elif cov_r[i] and cov_c[j]:
-                    work[i, j] += theta
-        adjustments.append({
-            &quot;covered_rows&quot;: [int(i) for i in np.where(cov_r)[0]],
-            &quot;covered_cols&quot;: [int(j) for j in np.where(cov_c)[0]],
-            &quot;line_count&quot;: line_count,
-            &quot;theta&quot;: theta,
-            &quot;matrix&quot;: work.copy().tolist(),
-        })
-
-    matching_sorted = sorted(matching, key=lambda x: x[0])
-    total = float(sum(cost[i, j] for i, j in matching_sorted))
-    return {
-        &quot;initial&quot;: cost.tolist(),
-        &quot;row_mins&quot;: row_mins.ravel().tolist(),
-        &quot;after_row&quot;: after_row.tolist(),
-        &quot;col_mins&quot;: col_mins.ravel().tolist(),
-        &quot;after_col&quot;: after_col.tolist(),
-        &quot;adjustments&quot;: adjustments,
-        &quot;final_reduced&quot;: work.tolist(),
-        &quot;matching&quot;: matching_sorted,
-        &quot;total_cost&quot;: total,
-    }
-
-
-def solve_stage1(cost_matrix: np.ndarray) -&gt; dict:
-    # Tahap 1A: kondisi normal 4x4
-    r_1a, c_1a = linear_sum_assignment(cost_matrix)
-    pairs_1a = [(BATTERIES[i], ROUTES[j], float(cost_matrix[i, j])) for i, j in zip(r_1a, c_1a)]
-    z_1a = float(cost_matrix[r_1a, c_1a].sum())
-    trace_1a = hungarian_trace(cost_matrix)
-
-    # Tahap 1B (Skenario 3): Baterai_2 tidak tersedia, ganti baris dengan Dummy penalti M=500
-    labels_1b = [&quot;Baterai_1&quot;, &quot;Baterai_3&quot;, &quot;Baterai_4&quot;, &quot;Dummy (Tidak Terlayani)&quot;]
-    cost_1b = np.vstack([
-        cost_matrix[0],
-        cost_matrix[2],
-        cost_matrix[3],
-        np.full(cost_matrix.shape[1], DUMMY_PENALTY, dtype=float),
-    ])
-    r_1b, c_1b = linear_sum_assignment(cost_1b)
-    pairs_1b = [(labels_1b[i], ROUTES[j], float(cost_1b[i, j])) for i, j in zip(r_1b, c_1b)]
-    z_1b = float(cost_1b[r_1b, c_1b].sum())
-    trace_1b = hungarian_trace(cost_1b)
-
-    return {
-        &quot;stage1a&quot;: {
-            &quot;row_labels&quot;: BATTERIES,
-            &quot;col_labels&quot;: ROUTES,
-            &quot;pairs&quot;: pairs_1a,
-            &quot;total_cost&quot;: z_1a,
-            &quot;hungarian&quot;: trace_1a,
-        },
-        &quot;stage1b&quot;: {
-            &quot;row_labels&quot;: labels_1b,
-            &quot;col_labels&quot;: ROUTES,
-            &quot;pairs&quot;: pairs_1b,
-            &quot;total_cost&quot;: z_1b,
-            &quot;hungarian&quot;: trace_1b,
-        },
-        &quot;delta_z1&quot;: z_1b - z_1a,
-    }
-
-
-def solve_stage2_ilp(data: dict[str, np.ndarray], scenario3: bool = False) -&gt; dict:
-    &quot;&quot;&quot;Selesaikan ILP penjadwalan penggantian &amp; mode pengisian dengan scipy.optimize.milp.&quot;&quot;&quot;
-    T = len(data[&quot;t&quot;])
-    delta = data[&quot;delta&quot;]
-    c_norm = data[&quot;c_norm&quot;]
-    c_fast = data[&quot;c_fast&quot;]
-    c_rep = data[&quot;c_rep&quot;]
-
-    # Urutan variabel: y_0..y_{T-1}, z_0..z_{T-1}, C_0..C_{T-1} (indeks 0 merepresentasikan siklus t=1)
-    n_vars = 3 * T
-    y_off, z_off, c_off = 0, T, 2 * T
-
-    obj = np.zeros(n_vars, dtype=float)
-    obj[y_off:y_off + T] = c_rep
-    obj[z_off:z_off + T] = c_fast - c_norm
-    const_norm = float(c_norm.sum())
-
-    integrality = np.zeros(n_vars, dtype=int)
-    integrality[:2 * T] = 1
-
-    lb = np.zeros(n_vars, dtype=float)
-    ub = np.ones(n_vars, dtype=float)
-    lb[c_off:c_off + T] = CAP_MIN
-    ub[c_off:c_off + T] = CAP_MAX
-
-    if scenario3:
-        # Skenario 3: penggantian hanya diizinkan pada kelipatan 15 siklus
-        for idx, cycle in enumerate(data[&quot;t&quot;]):
-            if cycle % WORKSHOP_INTERVAL != 0:
-                ub[y_off + idx] = 0.0
-
-    rows, cols, vals = [], [], []
-    lhs, rhs = [], []
-    row_id = 0
-
-    def add_row(entries: list[tuple[int, float]], lo: float, hi: float) -&gt; None:
-        nonlocal row_id
-        for col, val in entries:
-            rows.append(row_id)
-            cols.append(col)
-            vals.append(val)
-        lhs.append(lo)
-        rhs.append(hi)
-        row_id += 1
-
-    for idx in range(T):
-        y_i = y_off + idx
-        z_i = z_off + idx
-        c_i = c_off + idx
-
-        if idx == 0:
-            # C_0 = 100 adalah konstanta
-            # C_1 + 0.15 z_1 - M y_1 &lt;= 100 - delta_1
-            add_row([(c_i, 1.0), (z_i, GAMMA_FAST), (y_i, -BIG_M)], -np.inf, CAP_MAX - delta[idx])
-            # C_1 + 0.15 z_1 + M y_1 &gt;= 100 - delta_1
-            add_row([(c_i, 1.0), (z_i, GAMMA_FAST), (y_i, BIG_M)], CAP_MAX - delta[idx], np.inf)
-        else:
-            c_prev = c_off + idx - 1
-            # C_t - C_{t-1} + 0.15 z_t - M y_t &lt;= -delta_t
-            add_row([(c_i, 1.0), (c_prev, -1.0), (z_i, GAMMA_FAST), (y_i, -BIG_M)], -np.inf, -delta[idx])
-            # C_t - C_{t-1} + 0.15 z_t + M y_t &gt;= -delta_t
-            add_row([(c_i, 1.0), (c_prev, -1.0), (z_i, GAMMA_FAST), (y_i, BIG_M)], -delta[idx], np.inf)
-
-        # Pastikan saat y_t = 1, kapasitas akhir siklus tepat ter-reset ke 100%
-        add_row([(c_i, 1.0), (y_i, -CAP_MAX)], 0.0, np.inf)
-
-    # Kuota penggantian &lt;= 2
-    add_row([(y_off + i, 1.0) for i in range(T)], -np.inf, float(MAX_REPLACEMENTS))
-
-    # Kuota fast charging &lt;= floor(0.40 * T)
-    fast_limit = math.floor(FAST_SHARE_LIMIT * T)
-    add_row([(z_off + i, 1.0) for i in range(T)], -np.inf, float(fast_limit))
-
-    if scenario3:
-        # Skenario 3: dilarang fast charging pada dua siklus berurutan
-        for idx in range(T - 1):
-            add_row([(z_off + idx, 1.0), (z_off + idx + 1, 1.0)], -np.inf, 1.0)
-
-    A = sparse.csc_matrix((vals, (rows, cols)), shape=(row_id, n_vars))
-    res = milp(
-        c=obj,
-        integrality=integrality,
-        bounds=Bounds(lb, ub),
-        constraints=LinearConstraint(A, lhs, rhs),
-    )
-    if not res.success:
-        raise RuntimeError(f&quot;Solver gagal: {res.message}&quot;)
-
-    y_sol = np.rint(res.x[y_off:y_off + T]).astype(int)
-    z_sol = np.rint(res.x[z_off:z_off + T]).astype(int)
-    c_sol = res.x[c_off:c_off + T]
-
-    total_cost = const_norm + float(res.fun)
-    rep_cycles = [int(data[&quot;t&quot;][i]) for i in np.where(y_sol == 1)[0]]
-    fast_cycles = [int(data[&quot;t&quot;][i]) for i in np.where(z_sol == 1)[0]]
-    fast_count = int(z_sol.sum())
-
-    # Rincian komponen biaya
-    cost_norm_total = float((c_norm * (1 - z_sol)).sum())
-    cost_fast_total = float((c_fast * z_sol).sum())
-    cost_rep_total = float((c_rep * y_sol).sum())
-
-    return {
-        &quot;status&quot;: res.message,
-        &quot;total_cost&quot;: total_cost,
-        &quot;cost_normal&quot;: cost_norm_total,
-        &quot;cost_fast&quot;: cost_fast_total,
-        &quot;cost_replacement&quot;: cost_rep_total,
-        &quot;replacement_cycles&quot;: rep_cycles,
-        &quot;replacement_count&quot;: int(y_sol.sum()),
-        &quot;fast_count&quot;: fast_count,
-        &quot;fast_pct&quot;: 100.0 * fast_count / T,
-        &quot;fast_limit&quot;: fast_limit,
-        &quot;fast_cycles&quot;: fast_cycles,
-        &quot;min_capacity&quot;: float(c_sol.min()),
-        &quot;min_capacity_cycle&quot;: int(data[&quot;t&quot;][int(np.argmin(c_sol))]),
-        &quot;final_capacity&quot;: float(c_sol[-1]),
-        &quot;y&quot;: y_sol.tolist(),
-        &quot;z&quot;: z_sol.tolist(),
-        &quot;C&quot;: c_sol.tolist(),
-    }
-
-
-def make_capacity_plot(data: dict[str, np.ndarray], res_2a: dict, res_2b: dict, out_path: Path) -&gt; None:
-    t = data[&quot;t&quot;]
-    c_raw = data[&quot;c_raw&quot;]
-    c_2a = np.array(res_2a[&quot;C&quot;])
-    c_2b = np.array(res_2b[&quot;C&quot;])
-
-    plt.rcParams.update({
-        &quot;font.family&quot;: &quot;DejaVu Sans&quot;,
-        &quot;font.size&quot;: 9.5,
-        &quot;axes.edgecolor&quot;: &quot;#334155&quot;,
-        &quot;axes.linewidth&quot;: 0.8,
-    })
-
-    fig, (ax1, ax2) = plt.subplots(
-        2, 1, figsize=(9.2, 6.2), sharex=True, gridspec_kw={&quot;height_ratios&quot;: [2.2, 1.0]}
-    )
-
-    ax1.plot(t, c_raw, color=&quot;#94a3b8&quot;, linestyle=&quot;--&quot;, linewidth=1.3, label=&quot;Tanpa Intervensi ($C_t^{\\mathrm{raw}}$)&quot;)
-    ax1.plot(t, c_2a, color=&quot;#1d4ed8&quot;, linewidth=1.9, label=&quot;Bagian 2A: Kondisi Normal&quot;)
-    ax1.plot(t, c_2b, color=&quot;#dc2626&quot;, linewidth=1.7, linestyle=&quot;-.&quot;, label=&quot;Bagian 2B: Skenario 3 (Bengkel 15-siklus &amp; Anti-Konsekutif)&quot;)
-    ax1.axhline(CAP_MIN, color=&quot;#0f172a&quot;, linestyle=&quot;:&quot;, linewidth=1.2, label=&quot;Batas Aman Minimum (70%)&quot;)
-
-    for cyc in res_2a[&quot;replacement_cycles&quot;]:
-        idx = cyc - 1
-        ax1.scatter([cyc], [c_2a[idx]], color=&quot;#1d4ed8&quot;, s=55, zorder=5, edgecolor=&quot;white&quot;, linewidth=1.0)
-        ax1.axvline(cyc, color=&quot;#1d4ed8&quot;, alpha=0.22, linewidth=1.0)
-        ax1.annotate(
-            f&quot;Ganti 2A (t={cyc})&quot;,
-            xy=(cyc, c_2a[idx]),
-            xytext=(cyc - 33, 98.5),
-            fontsize=8.5,
-            fontweight=&quot;bold&quot;,
-            color=&quot;#1e3a8a&quot;,
-            bbox={&quot;boxstyle&quot;: &quot;round,pad=0.25&quot;, &quot;facecolor&quot;: &quot;white&quot;, &quot;edgecolor&quot;: &quot;#93c5fd&quot;, &quot;alpha&quot;: 0.92},
-            arrowprops={&quot;arrowstyle&quot;: &quot;-&gt;&quot;, &quot;color&quot;: &quot;#1d4ed8&quot;, &quot;lw&quot;: 0.9},
-        )
-
-    for cyc in res_2b[&quot;replacement_cycles&quot;]:
-        idx = cyc - 1
-        ax1.scatter([cyc], [c_2b[idx]], color=&quot;#dc2626&quot;, marker=&quot;D&quot;, s=48, zorder=6, edgecolor=&quot;white&quot;, linewidth=1.0)
-        ax1.axvline(cyc, color=&quot;#dc2626&quot;, alpha=0.22, linestyle=&quot;--&quot;, linewidth=1.0)
-        ax1.annotate(
-            f&quot;Ganti 2B (t={cyc})&quot;,
-            xy=(cyc, c_2b[idx]),
-            xytext=(cyc + 9, 98.5),
-            fontsize=8.5,
-            fontweight=&quot;bold&quot;,
-            color=&quot;#991b1b&quot;,
-            bbox={&quot;boxstyle&quot;: &quot;round,pad=0.25&quot;, &quot;facecolor&quot;: &quot;white&quot;, &quot;edgecolor&quot;: &quot;#fca5a5&quot;, &quot;alpha&quot;: 0.92},
-            arrowprops={&quot;arrowstyle&quot;: &quot;-&gt;&quot;, &quot;color&quot;: &quot;#dc2626&quot;, &quot;lw&quot;: 0.9},
-        )
-
-    ax1.set_ylabel(&quot;Kapasitas Efektif (%)&quot;)
-    ax1.set_ylim(52, 105)
-    ax1.grid(True, linestyle=&quot;--&quot;, alpha=0.35)
-    ax1.legend(loc=&quot;lower left&quot;, frameon=True, facecolor=&quot;white&quot;, framealpha=0.92, fontsize=8.5)
-    ax1.set_title(&quot;Profil Kapasitas Baterai Data_3 (T = 180 Siklus): Bagian 2A vs Bagian 2B&quot;, fontsize=11, fontweight=&quot;bold&quot;, pad=8)
-
-    # Panel bawah: posisi siklus Fast Charging
-    z_2a = np.array(res_2a[&quot;z&quot;])
-    z_2b = np.array(res_2b[&quot;z&quot;])
-    fast_t_2a = t[z_2a == 1]
-    fast_t_2b = t[z_2b == 1]
-
-    ax2.vlines(fast_t_2a, 0.55, 0.95, color=&quot;#1d4ed8&quot;, linewidth=1.4, label=f&quot;Fast Charging 2A ({len(fast_t_2a)} siklus)&quot;)
-    ax2.vlines(fast_t_2b, 0.05, 0.45, color=&quot;#dc2626&quot;, linewidth=1.4, label=f&quot;Fast Charging 2B ({len(fast_t_2b)} siklus)&quot;)
-    ax2.set_yticks([0.25, 0.75])
-    ax2.set_yticklabels([&quot;Skenario 3 (2B)&quot;, &quot;Normal (2A)&quot;])
-    ax2.set_ylim(0, 1.0)
-    ax2.set_xlim(1, 180)
-    ax2.set_xlabel(&quot;Siklus Operasi (t)&quot;)
-    ax2.grid(True, axis=&quot;x&quot;, linestyle=&quot;--&quot;, alpha=0.35)
-    ax2.legend(loc=&quot;upper right&quot;, frameon=True, facecolor=&quot;white&quot;, framealpha=0.92, fontsize=8)
-
-    fig.tight_layout()
-    fig.savefig(out_path, dpi=220)
-    plt.close(fig)
-
-
-def verify_solutions(data: dict[str, np.ndarray], res_stage1: dict, res_2a: dict, res_2b: dict) -&gt; None:
-    &quot;&quot;&quot;Validasi seluruh kendala matematis Tahap 1 dan Tahap 2.&quot;&quot;&quot;
-    for key in (&quot;stage1a&quot;, &quot;stage1b&quot;):
-        s = res_stage1[key]
-        assert abs(s[&quot;total_cost&quot;] - s[&quot;hungarian&quot;][&quot;total_cost&quot;]) &lt; 1e-6
-        assert len({p[0] for p in s[&quot;pairs&quot;]}) == 4
-        assert len({p[1] for p in s[&quot;pairs&quot;]}) == 4
-
-    T = len(data[&quot;t&quot;])
-    for label, res, is_s3 in [(&quot;2A&quot;, res_2a, False), (&quot;2B&quot;, res_2b, True)]:
-        y, z, c = res[&quot;y&quot;], res[&quot;z&quot;], res[&quot;C&quot;]
-        assert sum(y) &lt;= MAX_REPLACEMENTS, f&quot;{label}: kuota ganti terlampaui&quot;
-        assert sum(z) &lt;= math.floor(FAST_SHARE_LIMIT * T), f&quot;{label}: kuota fast charging terlampaui&quot;
-        for idx in range(T):
-            assert CAP_MIN - 1e-6 &lt;= c[idx] &lt;= CAP_MAX + 1e-6, f&quot;{label}: kapasitas t={idx+1} di luar [70, 100]&quot;
-            prev_c = CAP_MAX if idx == 0 else c[idx - 1]
-            expected_c = CAP_MAX if y[idx] == 1 else prev_c - data[&quot;delta&quot;][idx] - GAMMA_FAST * z[idx]
-            assert abs(c[idx] - expected_c) &lt; 1e-6, f&quot;{label}: dinamika kapasitas t={idx+1} tidak cocok&quot;
-            if is_s3 and (idx + 1) % WORKSHOP_INTERVAL != 0:
-                assert y[idx] == 0, f&quot;{label}: penggantian di luar kelipatan 15 pada t={idx+1}&quot;
-        if is_s3:
-            for idx in range(T - 1):
-                assert z[idx] + z[idx + 1] &lt;= 1, f&quot;{label}: fast charging berurutan di t={idx+1}&quot;
-
-
-def main() -&gt; None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    cost_matrix, data3 = load_dataset(DATA_FILE)
-
-    # Verifikasi konsistensi delta_t terhadap C_raw_{t-1} - C_raw_t
-    calc_delta = np.zeros_like(data3[&quot;c_raw&quot;])
-    calc_delta[1:] = data3[&quot;c_raw&quot;][:-1] - data3[&quot;c_raw&quot;][1:]
-    max_delta_diff = float(np.max(np.abs(calc_delta - data3[&quot;delta&quot;])))
-
-    res_stage1 = solve_stage1(cost_matrix)
-    res_2a = solve_stage2_ilp(data3, scenario3=False)
-    res_2b = solve_stage2_ilp(data3, scenario3=True)
-    verify_solutions(data3, res_stage1, res_2a, res_2b)
-
-    make_capacity_plot(data3, res_2a, res_2b, OUT_DIR / &quot;profil_kapasitas_data3.png&quot;)
-
-    summary = {
-        &quot;max_delta_diff&quot;: max_delta_diff,
-        &quot;stage1&quot;: res_stage1,
-        &quot;stage2a&quot;: res_2a,
-        &quot;stage2b&quot;: res_2b,
-        &quot;delta_z2&quot;: res_2b[&quot;total_cost&quot;] - res_2a[&quot;total_cost&quot;],
-    }
-    (OUT_DIR / &quot;results_summary.json&quot;).write_text(json.dumps(summary, indent=2), encoding=&quot;utf-8&quot;)
-
-    print(f&quot;Verifikasi delta_t max diff: {max_delta_diff:.6f}&quot;)
-    print(&quot;\n=== TAHAP 1A (Normal) ===&quot;)
-    for b, r, c in res_stage1[&quot;stage1a&quot;][&quot;pairs&quot;]:
-        print(f&quot;  {b} -&gt; {r} : {c:.0f}&quot;)
-    print(f&quot;  Total Z_1A = {res_stage1[&#x27;stage1a&#x27;][&#x27;total_cost&#x27;]:.0f} (Hungarian = {res_stage1[&#x27;stage1a&#x27;][&#x27;hungarian&#x27;][&#x27;total_cost&#x27;]:.0f})&quot;)
-
-    print(&quot;\n=== TAHAP 1B (Skenario 3: Baterai_2 Absen, Dummy M=500) ===&quot;)
-    for b, r, c in res_stage1[&quot;stage1b&quot;][&quot;pairs&quot;]:
-        print(f&quot;  {b} -&gt; {r} : {c:.0f}&quot;)
-    print(f&quot;  Total Z_1B = {res_stage1[&#x27;stage1b&#x27;][&#x27;total_cost&#x27;]:.0f} (Hungarian = {res_stage1[&#x27;stage1b&#x27;][&#x27;hungarian&#x27;][&#x27;total_cost&#x27;]:.0f})&quot;)
-    print(f&quot;  Delta Z_1 = {res_stage1[&#x27;delta_z1&#x27;]:.0f}&quot;)
-
-    print(&quot;\n=== TAHAP 2A (Data_3 Normal) ===&quot;)
-    print(f&quot;  Siklus Ganti (y_t=1): {res_2a[&#x27;replacement_cycles&#x27;]}&quot;)
-    print(f&quot;  Jumlah Fast Charging: {res_2a[&#x27;fast_count&#x27;]}/{len(data3[&#x27;t&#x27;])} ({res_2a[&#x27;fast_pct&#x27;]:.2f}%, batas {res_2a[&#x27;fast_limit&#x27;]})&quot;)
-    print(f&quot;  Kapasitas min: {res_2a[&#x27;min_capacity&#x27;]:.2f}% (t={res_2a[&#x27;min_capacity_cycle&#x27;]}), akhir: {res_2a[&#x27;final_capacity&#x27;]:.2f}%&quot;)
-    print(f&quot;  Biaya Normal={res_2a[&#x27;cost_normal&#x27;]:.2f}, Fast={res_2a[&#x27;cost_fast&#x27;]:.2f}, Ganti={res_2a[&#x27;cost_replacement&#x27;]:.2f}, Total Z_2A={res_2a[&#x27;total_cost&#x27;]:.2f}&quot;)
-
-    print(&quot;\n=== TAHAP 2B (Data_3 Skenario 3) ===&quot;)
-    print(f&quot;  Siklus Ganti (y_t=1): {res_2b[&#x27;replacement_cycles&#x27;]}&quot;)
-    print(f&quot;  Jumlah Fast Charging: {res_2b[&#x27;fast_count&#x27;]}/{len(data3[&#x27;t&#x27;])} ({res_2b[&#x27;fast_pct&#x27;]:.2f}%, batas {res_2b[&#x27;fast_limit&#x27;]})&quot;)
-    print(f&quot;  Kapasitas min: {res_2b[&#x27;min_capacity&#x27;]:.2f}% (t={res_2b[&#x27;min_capacity_cycle&#x27;]}), akhir: {res_2b[&#x27;final_capacity&#x27;]:.2f}%&quot;)
-    print(f&quot;  Biaya Normal={res_2b[&#x27;cost_normal&#x27;]:.2f}, Fast={res_2b[&#x27;cost_fast&#x27;]:.2f}, Ganti={res_2b[&#x27;cost_replacement&#x27;]:.2f}, Total Z_2B={res_2b[&#x27;total_cost&#x27;]:.2f}&quot;)
-    print(f&quot;  Delta Z_2 = {summary[&#x27;delta_z2&#x27;]:.2f}&quot;)
-
-
-if __name__ == &quot;__main__&quot;:
-    main()
-</pre>
+<div class="code-wrap"><div class="code-line"><span class="ln">1</span><span class="lc">&quot;&quot;&quot;Optimasi Armada &amp; Penjadwalan Baterai EV - Kelompok 11 (Data_3, Skenario 3).&quot;&quot;&quot;</span></div><div class="code-line"><span class="ln">2</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">3</span><span class="lc">from pathlib import Path</span></div><div class="code-line"><span class="ln">4</span><span class="lc">import json</span></div><div class="code-line"><span class="ln">5</span><span class="lc">import math</span></div><div class="code-line"><span class="ln">6</span><span class="lc">import os</span></div><div class="code-line"><span class="ln">7</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">8</span><span class="lc">os.environ.setdefault(&quot;MPLCONFIGDIR&quot;, &quot;/tmp/mpl_cache&quot;)</span></div><div class="code-line"><span class="ln">9</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">10</span><span class="lc">import numpy as np</span></div><div class="code-line"><span class="ln">11</span><span class="lc">import openpyxl</span></div><div class="code-line"><span class="ln">12</span><span class="lc">import matplotlib</span></div><div class="code-line"><span class="ln">13</span><span class="lc">matplotlib.use(&quot;Agg&quot;)</span></div><div class="code-line"><span class="ln">14</span><span class="lc">import matplotlib.pyplot as plt</span></div><div class="code-line"><span class="ln">15</span><span class="lc">from scipy import sparse</span></div><div class="code-line"><span class="ln">16</span><span class="lc">from scipy.optimize import Bounds, LinearConstraint, linear_sum_assignment, milp</span></div><div class="code-line"><span class="ln">17</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">18</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">19</span><span class="lc">BASE_DIR = Path(__file__).resolve().parent</span></div><div class="code-line"><span class="ln">20</span><span class="lc">DATA_FILE = BASE_DIR / &quot;Dataset_Optimasi_EV.xlsx&quot;</span></div><div class="code-line"><span class="ln">21</span><span class="lc">OUT_DIR = BASE_DIR / &quot;output&quot;</span></div><div class="code-line"><span class="ln">22</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">23</span><span class="lc">BATTERIES = [&quot;Baterai_1&quot;, &quot;Baterai_2&quot;, &quot;Baterai_3&quot;, &quot;Baterai_4&quot;]</span></div><div class="code-line"><span class="ln">24</span><span class="lc">ROUTES = [&quot;Rute_A (Ringan)&quot;, &quot;Rute_B (Menengah)&quot;, &quot;Rute_C (Jarak Jauh)&quot;, &quot;Rute_D (Berat)&quot;]</span></div><div class="code-line"><span class="ln">25</span><span class="lc">GAMMA_FAST = 0.15</span></div><div class="code-line"><span class="ln">26</span><span class="lc">CAP_MIN = 70.0</span></div><div class="code-line"><span class="ln">27</span><span class="lc">CAP_MAX = 100.0</span></div><div class="code-line"><span class="ln">28</span><span class="lc">BIG_M = 100.0</span></div><div class="code-line"><span class="ln">29</span><span class="lc">MAX_REPLACEMENTS = 2</span></div><div class="code-line"><span class="ln">30</span><span class="lc">FAST_SHARE_LIMIT = 0.40</span></div><div class="code-line"><span class="ln">31</span><span class="lc">DUMMY_PENALTY = 500.0</span></div><div class="code-line"><span class="ln">32</span><span class="lc">WORKSHOP_INTERVAL = 15</span></div><div class="code-line"><span class="ln">33</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">34</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">35</span><span class="lc">def load_dataset(path: Path) -&gt; tuple[np.ndarray, dict[str, np.ndarray]]:</span></div><div class="code-line"><span class="ln">36</span><span class="lc">    wb = openpyxl.load_workbook(path, data_only=True)</span></div><div class="code-line"><span class="ln">37</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">38</span><span class="lc">    ws1 = wb[&quot;Matriks_Penugasan&quot;]</span></div><div class="code-line"><span class="ln">39</span><span class="lc">    cost_rows = []</span></div><div class="code-line"><span class="ln">40</span><span class="lc">    for row in ws1.iter_rows(min_row=13, max_row=16, min_col=2, max_col=5, values_only=True):</span></div><div class="code-line"><span class="ln">41</span><span class="lc">        cost_rows.append([float(v) for v in row])</span></div><div class="code-line"><span class="ln">42</span><span class="lc">    cost_matrix = np.array(cost_rows, dtype=float)</span></div><div class="code-line"><span class="ln">43</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">44</span><span class="lc">    ws3 = wb[&quot;Data_3&quot;]</span></div><div class="code-line"><span class="ln">45</span><span class="lc">    rows = list(ws3.iter_rows(min_row=2, values_only=True))</span></div><div class="code-line"><span class="ln">46</span><span class="lc">    rows = [r for r in rows if r[0] is not None]</span></div><div class="code-line"><span class="ln">47</span><span class="lc">    data3 = {</span></div><div class="code-line"><span class="ln">48</span><span class="lc">        &quot;t&quot;: np.array([int(r[0]) for r in rows], dtype=int),</span></div><div class="code-line"><span class="ln">49</span><span class="lc">        &quot;c_raw&quot;: np.array([float(r[1]) for r in rows], dtype=float),</span></div><div class="code-line"><span class="ln">50</span><span class="lc">        &quot;delta&quot;: np.array([float(r[2]) for r in rows], dtype=float),</span></div><div class="code-line"><span class="ln">51</span><span class="lc">        &quot;c_norm&quot;: np.array([float(r[3]) for r in rows], dtype=float),</span></div><div class="code-line"><span class="ln">52</span><span class="lc">        &quot;c_fast&quot;: np.array([float(r[4]) for r in rows], dtype=float),</span></div><div class="code-line"><span class="ln">53</span><span class="lc">        &quot;c_rep&quot;: np.array([float(r[5]) for r in rows], dtype=float),</span></div><div class="code-line"><span class="ln">54</span><span class="lc">    }</span></div><div class="code-line"><span class="ln">55</span><span class="lc">    return cost_matrix, data3</span></div><div class="code-line"><span class="ln">56</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">57</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">58</span><span class="lc">def _min_line_cover(zero_mask: np.ndarray) -&gt; tuple[np.ndarray, np.ndarray, list[tuple[int, int]]]:</span></div><div class="code-line"><span class="ln">59</span><span class="lc">    &quot;&quot;&quot;Cari penutup baris-kolom minimum menggunakan teorema Konig (max bipartite matching).&quot;&quot;&quot;</span></div><div class="code-line"><span class="ln">60</span><span class="lc">    n = zero_mask.shape[0]</span></div><div class="code-line"><span class="ln">61</span><span class="lc">    match_col = [-1] * n</span></div><div class="code-line"><span class="ln">62</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">63</span><span class="lc">    def bpm(u: int, seen: list[bool]) -&gt; bool:</span></div><div class="code-line"><span class="ln">64</span><span class="lc">        for v in range(n):</span></div><div class="code-line"><span class="ln">65</span><span class="lc">            if zero_mask[u, v] and not seen[v]:</span></div><div class="code-line"><span class="ln">66</span><span class="lc">                seen[v] = True</span></div><div class="code-line"><span class="ln">67</span><span class="lc">                if match_col[v] == -1 or bpm(match_col[v], seen):</span></div><div class="code-line"><span class="ln">68</span><span class="lc">                    match_col[v] = u</span></div><div class="code-line"><span class="ln">69</span><span class="lc">                    return True</span></div><div class="code-line"><span class="ln">70</span><span class="lc">        return False</span></div><div class="code-line"><span class="ln">71</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">72</span><span class="lc">    for u in range(n):</span></div><div class="code-line"><span class="ln">73</span><span class="lc">        bpm(u, [False] * n)</span></div><div class="code-line"><span class="ln">74</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">75</span><span class="lc">    row_matched = [False] * n</span></div><div class="code-line"><span class="ln">76</span><span class="lc">    for v, u in enumerate(match_col):</span></div><div class="code-line"><span class="ln">77</span><span class="lc">        if u != -1:</span></div><div class="code-line"><span class="ln">78</span><span class="lc">            row_matched[u] = True</span></div><div class="code-line"><span class="ln">79</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">80</span><span class="lc">    marked_rows = [not row_matched[i] for i in range(n)]</span></div><div class="code-line"><span class="ln">81</span><span class="lc">    marked_cols = [False] * n</span></div><div class="code-line"><span class="ln">82</span><span class="lc">    changed = True</span></div><div class="code-line"><span class="ln">83</span><span class="lc">    while changed:</span></div><div class="code-line"><span class="ln">84</span><span class="lc">        changed = False</span></div><div class="code-line"><span class="ln">85</span><span class="lc">        for i in range(n):</span></div><div class="code-line"><span class="ln">86</span><span class="lc">            if marked_rows[i]:</span></div><div class="code-line"><span class="ln">87</span><span class="lc">                for j in range(n):</span></div><div class="code-line"><span class="ln">88</span><span class="lc">                    if zero_mask[i, j] and not marked_cols[j]:</span></div><div class="code-line"><span class="ln">89</span><span class="lc">                        marked_cols[j] = True</span></div><div class="code-line"><span class="ln">90</span><span class="lc">                        changed = True</span></div><div class="code-line"><span class="ln">91</span><span class="lc">        for j in range(n):</span></div><div class="code-line"><span class="ln">92</span><span class="lc">            if marked_cols[j] and match_col[j] != -1 and not marked_rows[match_col[j]]:</span></div><div class="code-line"><span class="ln">93</span><span class="lc">                marked_rows[match_col[j]] = True</span></div><div class="code-line"><span class="ln">94</span><span class="lc">                changed = True</span></div><div class="code-line"><span class="ln">95</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">96</span><span class="lc">    covered_rows = np.array([not m for m in marked_rows], dtype=bool)</span></div><div class="code-line"><span class="ln">97</span><span class="lc">    covered_cols = np.array(marked_cols, dtype=bool)</span></div><div class="code-line"><span class="ln">98</span><span class="lc">    matching = [(u, v) for v, u in enumerate(match_col) if u != -1]</span></div><div class="code-line"><span class="ln">99</span><span class="lc">    return covered_rows, covered_cols, matching</span></div><div class="code-line"><span class="ln">100</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">101</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">102</span><span class="lc">def hungarian_trace(cost: np.ndarray) -&gt; dict:</span></div><div class="code-line"><span class="ln">103</span><span class="lc">    &quot;&quot;&quot;Jalankan reduksi baris-kolom Metode Hungarian dan catat tiap langkahnya.&quot;&quot;&quot;</span></div><div class="code-line"><span class="ln">104</span><span class="lc">    mat = cost.astype(float).copy()</span></div><div class="code-line"><span class="ln">105</span><span class="lc">    row_mins = mat.min(axis=1, keepdims=True)</span></div><div class="code-line"><span class="ln">106</span><span class="lc">    after_row = mat - row_mins</span></div><div class="code-line"><span class="ln">107</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">108</span><span class="lc">    col_mins = after_row.min(axis=0, keepdims=True)</span></div><div class="code-line"><span class="ln">109</span><span class="lc">    after_col = after_row - col_mins</span></div><div class="code-line"><span class="ln">110</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">111</span><span class="lc">    work = after_col.copy()</span></div><div class="code-line"><span class="ln">112</span><span class="lc">    adjustments = []</span></div><div class="code-line"><span class="ln">113</span><span class="lc">    n = work.shape[0]</span></div><div class="code-line"><span class="ln">114</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">115</span><span class="lc">    while True:</span></div><div class="code-line"><span class="ln">116</span><span class="lc">        zero_mask = np.isclose(work, 0.0, atol=1e-9)</span></div><div class="code-line"><span class="ln">117</span><span class="lc">        cov_r, cov_c, matching = _min_line_cover(zero_mask)</span></div><div class="code-line"><span class="ln">118</span><span class="lc">        line_count = int(cov_r.sum() + cov_c.sum())</span></div><div class="code-line"><span class="ln">119</span><span class="lc">        if line_count == n and len(matching) == n:</span></div><div class="code-line"><span class="ln">120</span><span class="lc">            break</span></div><div class="code-line"><span class="ln">121</span><span class="lc">        uncovered = work[np.ix_(~cov_r, ~cov_c)]</span></div><div class="code-line"><span class="ln">122</span><span class="lc">        theta = float(uncovered.min())</span></div><div class="code-line"><span class="ln">123</span><span class="lc">        for i in range(n):</span></div><div class="code-line"><span class="ln">124</span><span class="lc">            for j in range(n):</span></div><div class="code-line"><span class="ln">125</span><span class="lc">                if not cov_r[i] and not cov_c[j]:</span></div><div class="code-line"><span class="ln">126</span><span class="lc">                    work[i, j] -= theta</span></div><div class="code-line"><span class="ln">127</span><span class="lc">                elif cov_r[i] and cov_c[j]:</span></div><div class="code-line"><span class="ln">128</span><span class="lc">                    work[i, j] += theta</span></div><div class="code-line"><span class="ln">129</span><span class="lc">        adjustments.append({</span></div><div class="code-line"><span class="ln">130</span><span class="lc">            &quot;covered_rows&quot;: [int(i) for i in np.where(cov_r)[0]],</span></div><div class="code-line"><span class="ln">131</span><span class="lc">            &quot;covered_cols&quot;: [int(j) for j in np.where(cov_c)[0]],</span></div><div class="code-line"><span class="ln">132</span><span class="lc">            &quot;line_count&quot;: line_count,</span></div><div class="code-line"><span class="ln">133</span><span class="lc">            &quot;theta&quot;: theta,</span></div><div class="code-line"><span class="ln">134</span><span class="lc">            &quot;matrix&quot;: work.copy().tolist(),</span></div><div class="code-line"><span class="ln">135</span><span class="lc">        })</span></div><div class="code-line"><span class="ln">136</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">137</span><span class="lc">    matching_sorted = sorted(matching, key=lambda x: x[0])</span></div><div class="code-line"><span class="ln">138</span><span class="lc">    total = float(sum(cost[i, j] for i, j in matching_sorted))</span></div><div class="code-line"><span class="ln">139</span><span class="lc">    return {</span></div><div class="code-line"><span class="ln">140</span><span class="lc">        &quot;initial&quot;: cost.tolist(),</span></div><div class="code-line"><span class="ln">141</span><span class="lc">        &quot;row_mins&quot;: row_mins.ravel().tolist(),</span></div><div class="code-line"><span class="ln">142</span><span class="lc">        &quot;after_row&quot;: after_row.tolist(),</span></div><div class="code-line"><span class="ln">143</span><span class="lc">        &quot;col_mins&quot;: col_mins.ravel().tolist(),</span></div><div class="code-line"><span class="ln">144</span><span class="lc">        &quot;after_col&quot;: after_col.tolist(),</span></div><div class="code-line"><span class="ln">145</span><span class="lc">        &quot;adjustments&quot;: adjustments,</span></div><div class="code-line"><span class="ln">146</span><span class="lc">        &quot;final_reduced&quot;: work.tolist(),</span></div><div class="code-line"><span class="ln">147</span><span class="lc">        &quot;matching&quot;: matching_sorted,</span></div><div class="code-line"><span class="ln">148</span><span class="lc">        &quot;total_cost&quot;: total,</span></div><div class="code-line"><span class="ln">149</span><span class="lc">    }</span></div><div class="code-line"><span class="ln">150</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">151</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">152</span><span class="lc">def solve_stage1(cost_matrix: np.ndarray) -&gt; dict:</span></div><div class="code-line"><span class="ln">153</span><span class="lc">    # Tahap 1A: kondisi normal 4x4</span></div><div class="code-line"><span class="ln">154</span><span class="lc">    r_1a, c_1a = linear_sum_assignment(cost_matrix)</span></div><div class="code-line"><span class="ln">155</span><span class="lc">    pairs_1a = [(BATTERIES[i], ROUTES[j], float(cost_matrix[i, j])) for i, j in zip(r_1a, c_1a)]</span></div><div class="code-line"><span class="ln">156</span><span class="lc">    z_1a = float(cost_matrix[r_1a, c_1a].sum())</span></div><div class="code-line"><span class="ln">157</span><span class="lc">    trace_1a = hungarian_trace(cost_matrix)</span></div><div class="code-line"><span class="ln">158</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">159</span><span class="lc">    # Tahap 1B (Skenario 3): Baterai_2 tidak tersedia, ganti baris dengan Dummy penalti M=500</span></div><div class="code-line"><span class="ln">160</span><span class="lc">    labels_1b = [&quot;Baterai_1&quot;, &quot;Baterai_3&quot;, &quot;Baterai_4&quot;, &quot;Dummy (Tidak Terlayani)&quot;]</span></div><div class="code-line"><span class="ln">161</span><span class="lc">    cost_1b = np.vstack([</span></div><div class="code-line"><span class="ln">162</span><span class="lc">        cost_matrix[0],</span></div><div class="code-line"><span class="ln">163</span><span class="lc">        cost_matrix[2],</span></div><div class="code-line"><span class="ln">164</span><span class="lc">        cost_matrix[3],</span></div><div class="code-line"><span class="ln">165</span><span class="lc">        np.full(cost_matrix.shape[1], DUMMY_PENALTY, dtype=float),</span></div><div class="code-line"><span class="ln">166</span><span class="lc">    ])</span></div><div class="code-line"><span class="ln">167</span><span class="lc">    r_1b, c_1b = linear_sum_assignment(cost_1b)</span></div><div class="code-line"><span class="ln">168</span><span class="lc">    pairs_1b = [(labels_1b[i], ROUTES[j], float(cost_1b[i, j])) for i, j in zip(r_1b, c_1b)]</span></div><div class="code-line"><span class="ln">169</span><span class="lc">    z_1b = float(cost_1b[r_1b, c_1b].sum())</span></div><div class="code-line"><span class="ln">170</span><span class="lc">    trace_1b = hungarian_trace(cost_1b)</span></div><div class="code-line"><span class="ln">171</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">172</span><span class="lc">    return {</span></div><div class="code-line"><span class="ln">173</span><span class="lc">        &quot;stage1a&quot;: {</span></div><div class="code-line"><span class="ln">174</span><span class="lc">            &quot;row_labels&quot;: BATTERIES,</span></div><div class="code-line"><span class="ln">175</span><span class="lc">            &quot;col_labels&quot;: ROUTES,</span></div><div class="code-line"><span class="ln">176</span><span class="lc">            &quot;pairs&quot;: pairs_1a,</span></div><div class="code-line"><span class="ln">177</span><span class="lc">            &quot;total_cost&quot;: z_1a,</span></div><div class="code-line"><span class="ln">178</span><span class="lc">            &quot;hungarian&quot;: trace_1a,</span></div><div class="code-line"><span class="ln">179</span><span class="lc">        },</span></div><div class="code-line"><span class="ln">180</span><span class="lc">        &quot;stage1b&quot;: {</span></div><div class="code-line"><span class="ln">181</span><span class="lc">            &quot;row_labels&quot;: labels_1b,</span></div><div class="code-line"><span class="ln">182</span><span class="lc">            &quot;col_labels&quot;: ROUTES,</span></div><div class="code-line"><span class="ln">183</span><span class="lc">            &quot;pairs&quot;: pairs_1b,</span></div><div class="code-line"><span class="ln">184</span><span class="lc">            &quot;total_cost&quot;: z_1b,</span></div><div class="code-line"><span class="ln">185</span><span class="lc">            &quot;hungarian&quot;: trace_1b,</span></div><div class="code-line"><span class="ln">186</span><span class="lc">        },</span></div><div class="code-line"><span class="ln">187</span><span class="lc">        &quot;delta_z1&quot;: z_1b - z_1a,</span></div><div class="code-line"><span class="ln">188</span><span class="lc">    }</span></div><div class="code-line"><span class="ln">189</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">190</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">191</span><span class="lc">def solve_stage2_ilp(data: dict[str, np.ndarray], scenario3: bool = False) -&gt; dict:</span></div><div class="code-line"><span class="ln">192</span><span class="lc">    &quot;&quot;&quot;Selesaikan ILP penjadwalan penggantian &amp; mode pengisian dengan scipy.optimize.milp.&quot;&quot;&quot;</span></div><div class="code-line"><span class="ln">193</span><span class="lc">    T = len(data[&quot;t&quot;])</span></div><div class="code-line"><span class="ln">194</span><span class="lc">    delta = data[&quot;delta&quot;]</span></div><div class="code-line"><span class="ln">195</span><span class="lc">    c_norm = data[&quot;c_norm&quot;]</span></div><div class="code-line"><span class="ln">196</span><span class="lc">    c_fast = data[&quot;c_fast&quot;]</span></div><div class="code-line"><span class="ln">197</span><span class="lc">    c_rep = data[&quot;c_rep&quot;]</span></div><div class="code-line"><span class="ln">198</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">199</span><span class="lc">    # Urutan variabel: y_0..y_{T-1}, z_0..z_{T-1}, C_0..C_{T-1} (indeks 0 merepresentasikan siklus t=1)</span></div><div class="code-line"><span class="ln">200</span><span class="lc">    n_vars = 3 * T</span></div><div class="code-line"><span class="ln">201</span><span class="lc">    y_off, z_off, c_off = 0, T, 2 * T</span></div><div class="code-line"><span class="ln">202</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">203</span><span class="lc">    obj = np.zeros(n_vars, dtype=float)</span></div><div class="code-line"><span class="ln">204</span><span class="lc">    obj[y_off:y_off + T] = c_rep</span></div><div class="code-line"><span class="ln">205</span><span class="lc">    obj[z_off:z_off + T] = c_fast - c_norm</span></div><div class="code-line"><span class="ln">206</span><span class="lc">    const_norm = float(c_norm.sum())</span></div><div class="code-line"><span class="ln">207</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">208</span><span class="lc">    integrality = np.zeros(n_vars, dtype=int)</span></div><div class="code-line"><span class="ln">209</span><span class="lc">    integrality[:2 * T] = 1</span></div><div class="code-line"><span class="ln">210</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">211</span><span class="lc">    lb = np.zeros(n_vars, dtype=float)</span></div><div class="code-line"><span class="ln">212</span><span class="lc">    ub = np.ones(n_vars, dtype=float)</span></div><div class="code-line"><span class="ln">213</span><span class="lc">    lb[c_off:c_off + T] = CAP_MIN</span></div><div class="code-line"><span class="ln">214</span><span class="lc">    ub[c_off:c_off + T] = CAP_MAX</span></div><div class="code-line"><span class="ln">215</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">216</span><span class="lc">    if scenario3:</span></div><div class="code-line"><span class="ln">217</span><span class="lc">        # Skenario 3: penggantian hanya diizinkan pada kelipatan 15 siklus</span></div><div class="code-line"><span class="ln">218</span><span class="lc">        for idx, cycle in enumerate(data[&quot;t&quot;]):</span></div><div class="code-line"><span class="ln">219</span><span class="lc">            if cycle % WORKSHOP_INTERVAL != 0:</span></div><div class="code-line"><span class="ln">220</span><span class="lc">                ub[y_off + idx] = 0.0</span></div><div class="code-line"><span class="ln">221</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">222</span><span class="lc">    rows, cols, vals = [], [], []</span></div><div class="code-line"><span class="ln">223</span><span class="lc">    lhs, rhs = [], []</span></div><div class="code-line"><span class="ln">224</span><span class="lc">    row_id = 0</span></div><div class="code-line"><span class="ln">225</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">226</span><span class="lc">    def add_row(entries: list[tuple[int, float]], lo: float, hi: float) -&gt; None:</span></div><div class="code-line"><span class="ln">227</span><span class="lc">        nonlocal row_id</span></div><div class="code-line"><span class="ln">228</span><span class="lc">        for col, val in entries:</span></div><div class="code-line"><span class="ln">229</span><span class="lc">            rows.append(row_id)</span></div><div class="code-line"><span class="ln">230</span><span class="lc">            cols.append(col)</span></div><div class="code-line"><span class="ln">231</span><span class="lc">            vals.append(val)</span></div><div class="code-line"><span class="ln">232</span><span class="lc">        lhs.append(lo)</span></div><div class="code-line"><span class="ln">233</span><span class="lc">        rhs.append(hi)</span></div><div class="code-line"><span class="ln">234</span><span class="lc">        row_id += 1</span></div><div class="code-line"><span class="ln">235</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">236</span><span class="lc">    for idx in range(T):</span></div><div class="code-line"><span class="ln">237</span><span class="lc">        y_i = y_off + idx</span></div><div class="code-line"><span class="ln">238</span><span class="lc">        z_i = z_off + idx</span></div><div class="code-line"><span class="ln">239</span><span class="lc">        c_i = c_off + idx</span></div><div class="code-line"><span class="ln">240</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">241</span><span class="lc">        if idx == 0:</span></div><div class="code-line"><span class="ln">242</span><span class="lc">            # C_0 = 100 adalah konstanta</span></div><div class="code-line"><span class="ln">243</span><span class="lc">            # C_1 + 0.15 z_1 - M y_1 &lt;= 100 - delta_1</span></div><div class="code-line"><span class="ln">244</span><span class="lc">            add_row([(c_i, 1.0), (z_i, GAMMA_FAST), (y_i, -BIG_M)], -np.inf, CAP_MAX - delta[idx])</span></div><div class="code-line"><span class="ln">245</span><span class="lc">            # C_1 + 0.15 z_1 + M y_1 &gt;= 100 - delta_1</span></div><div class="code-line"><span class="ln">246</span><span class="lc">            add_row([(c_i, 1.0), (z_i, GAMMA_FAST), (y_i, BIG_M)], CAP_MAX - delta[idx], np.inf)</span></div><div class="code-line"><span class="ln">247</span><span class="lc">        else:</span></div><div class="code-line"><span class="ln">248</span><span class="lc">            c_prev = c_off + idx - 1</span></div><div class="code-line"><span class="ln">249</span><span class="lc">            # C_t - C_{t-1} + 0.15 z_t - M y_t &lt;= -delta_t</span></div><div class="code-line"><span class="ln">250</span><span class="lc">            add_row([(c_i, 1.0), (c_prev, -1.0), (z_i, GAMMA_FAST), (y_i, -BIG_M)], -np.inf, -delta[idx])</span></div><div class="code-line"><span class="ln">251</span><span class="lc">            # C_t - C_{t-1} + 0.15 z_t + M y_t &gt;= -delta_t</span></div><div class="code-line"><span class="ln">252</span><span class="lc">            add_row([(c_i, 1.0), (c_prev, -1.0), (z_i, GAMMA_FAST), (y_i, BIG_M)], -delta[idx], np.inf)</span></div><div class="code-line"><span class="ln">253</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">254</span><span class="lc">        # Pastikan saat y_t = 1, kapasitas akhir siklus tepat ter-reset ke 100%</span></div><div class="code-line"><span class="ln">255</span><span class="lc">        add_row([(c_i, 1.0), (y_i, -CAP_MAX)], 0.0, np.inf)</span></div><div class="code-line"><span class="ln">256</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">257</span><span class="lc">    # Kuota penggantian &lt;= 2</span></div><div class="code-line"><span class="ln">258</span><span class="lc">    add_row([(y_off + i, 1.0) for i in range(T)], -np.inf, float(MAX_REPLACEMENTS))</span></div><div class="code-line"><span class="ln">259</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">260</span><span class="lc">    # Kuota fast charging &lt;= floor(0.40 * T)</span></div><div class="code-line"><span class="ln">261</span><span class="lc">    fast_limit = math.floor(FAST_SHARE_LIMIT * T)</span></div><div class="code-line"><span class="ln">262</span><span class="lc">    add_row([(z_off + i, 1.0) for i in range(T)], -np.inf, float(fast_limit))</span></div><div class="code-line"><span class="ln">263</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">264</span><span class="lc">    if scenario3:</span></div><div class="code-line"><span class="ln">265</span><span class="lc">        # Skenario 3: dilarang fast charging pada dua siklus berurutan</span></div><div class="code-line"><span class="ln">266</span><span class="lc">        for idx in range(T - 1):</span></div><div class="code-line"><span class="ln">267</span><span class="lc">            add_row([(z_off + idx, 1.0), (z_off + idx + 1, 1.0)], -np.inf, 1.0)</span></div><div class="code-line"><span class="ln">268</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">269</span><span class="lc">    A = sparse.csc_matrix((vals, (rows, cols)), shape=(row_id, n_vars))</span></div><div class="code-line"><span class="ln">270</span><span class="lc">    res = milp(</span></div><div class="code-line"><span class="ln">271</span><span class="lc">        c=obj,</span></div><div class="code-line"><span class="ln">272</span><span class="lc">        integrality=integrality,</span></div><div class="code-line"><span class="ln">273</span><span class="lc">        bounds=Bounds(lb, ub),</span></div><div class="code-line"><span class="ln">274</span><span class="lc">        constraints=LinearConstraint(A, lhs, rhs),</span></div><div class="code-line"><span class="ln">275</span><span class="lc">    )</span></div><div class="code-line"><span class="ln">276</span><span class="lc">    if not res.success:</span></div><div class="code-line"><span class="ln">277</span><span class="lc">        raise RuntimeError(f&quot;Solver gagal: {res.message}&quot;)</span></div><div class="code-line"><span class="ln">278</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">279</span><span class="lc">    y_sol = np.rint(res.x[y_off:y_off + T]).astype(int)</span></div><div class="code-line"><span class="ln">280</span><span class="lc">    z_sol = np.rint(res.x[z_off:z_off + T]).astype(int)</span></div><div class="code-line"><span class="ln">281</span><span class="lc">    c_sol = res.x[c_off:c_off + T]</span></div><div class="code-line"><span class="ln">282</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">283</span><span class="lc">    total_cost = const_norm + float(res.fun)</span></div><div class="code-line"><span class="ln">284</span><span class="lc">    rep_cycles = [int(data[&quot;t&quot;][i]) for i in np.where(y_sol == 1)[0]]</span></div><div class="code-line"><span class="ln">285</span><span class="lc">    fast_cycles = [int(data[&quot;t&quot;][i]) for i in np.where(z_sol == 1)[0]]</span></div><div class="code-line"><span class="ln">286</span><span class="lc">    fast_count = int(z_sol.sum())</span></div><div class="code-line"><span class="ln">287</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">288</span><span class="lc">    # Rincian komponen biaya</span></div><div class="code-line"><span class="ln">289</span><span class="lc">    cost_norm_total = float((c_norm * (1 - z_sol)).sum())</span></div><div class="code-line"><span class="ln">290</span><span class="lc">    cost_fast_total = float((c_fast * z_sol).sum())</span></div><div class="code-line"><span class="ln">291</span><span class="lc">    cost_rep_total = float((c_rep * y_sol).sum())</span></div><div class="code-line"><span class="ln">292</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">293</span><span class="lc">    return {</span></div><div class="code-line"><span class="ln">294</span><span class="lc">        &quot;status&quot;: res.message,</span></div><div class="code-line"><span class="ln">295</span><span class="lc">        &quot;total_cost&quot;: total_cost,</span></div><div class="code-line"><span class="ln">296</span><span class="lc">        &quot;cost_normal&quot;: cost_norm_total,</span></div><div class="code-line"><span class="ln">297</span><span class="lc">        &quot;cost_fast&quot;: cost_fast_total,</span></div><div class="code-line"><span class="ln">298</span><span class="lc">        &quot;cost_replacement&quot;: cost_rep_total,</span></div><div class="code-line"><span class="ln">299</span><span class="lc">        &quot;replacement_cycles&quot;: rep_cycles,</span></div><div class="code-line"><span class="ln">300</span><span class="lc">        &quot;replacement_count&quot;: int(y_sol.sum()),</span></div><div class="code-line"><span class="ln">301</span><span class="lc">        &quot;fast_count&quot;: fast_count,</span></div><div class="code-line"><span class="ln">302</span><span class="lc">        &quot;fast_pct&quot;: 100.0 * fast_count / T,</span></div><div class="code-line"><span class="ln">303</span><span class="lc">        &quot;fast_limit&quot;: fast_limit,</span></div><div class="code-line"><span class="ln">304</span><span class="lc">        &quot;fast_cycles&quot;: fast_cycles,</span></div><div class="code-line"><span class="ln">305</span><span class="lc">        &quot;min_capacity&quot;: float(c_sol.min()),</span></div><div class="code-line"><span class="ln">306</span><span class="lc">        &quot;min_capacity_cycle&quot;: int(data[&quot;t&quot;][int(np.argmin(c_sol))]),</span></div><div class="code-line"><span class="ln">307</span><span class="lc">        &quot;final_capacity&quot;: float(c_sol[-1]),</span></div><div class="code-line"><span class="ln">308</span><span class="lc">        &quot;y&quot;: y_sol.tolist(),</span></div><div class="code-line"><span class="ln">309</span><span class="lc">        &quot;z&quot;: z_sol.tolist(),</span></div><div class="code-line"><span class="ln">310</span><span class="lc">        &quot;C&quot;: c_sol.tolist(),</span></div><div class="code-line"><span class="ln">311</span><span class="lc">    }</span></div><div class="code-line"><span class="ln">312</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">313</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">314</span><span class="lc">def make_capacity_plot(data: dict[str, np.ndarray], res_2a: dict, res_2b: dict, out_path: Path) -&gt; None:</span></div><div class="code-line"><span class="ln">315</span><span class="lc">    t = data[&quot;t&quot;]</span></div><div class="code-line"><span class="ln">316</span><span class="lc">    c_raw = data[&quot;c_raw&quot;]</span></div><div class="code-line"><span class="ln">317</span><span class="lc">    c_2a = np.array(res_2a[&quot;C&quot;])</span></div><div class="code-line"><span class="ln">318</span><span class="lc">    c_2b = np.array(res_2b[&quot;C&quot;])</span></div><div class="code-line"><span class="ln">319</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">320</span><span class="lc">    plt.rcParams.update({</span></div><div class="code-line"><span class="ln">321</span><span class="lc">        &quot;font.family&quot;: &quot;DejaVu Sans&quot;,</span></div><div class="code-line"><span class="ln">322</span><span class="lc">        &quot;font.size&quot;: 9.5,</span></div><div class="code-line"><span class="ln">323</span><span class="lc">        &quot;axes.edgecolor&quot;: &quot;#334155&quot;,</span></div><div class="code-line"><span class="ln">324</span><span class="lc">        &quot;axes.linewidth&quot;: 0.8,</span></div><div class="code-line"><span class="ln">325</span><span class="lc">    })</span></div><div class="code-line"><span class="ln">326</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">327</span><span class="lc">    fig, (ax1, ax2) = plt.subplots(</span></div><div class="code-line"><span class="ln">328</span><span class="lc">        2, 1, figsize=(9.2, 6.2), sharex=True, gridspec_kw={&quot;height_ratios&quot;: [2.2, 1.0]}</span></div><div class="code-line"><span class="ln">329</span><span class="lc">    )</span></div><div class="code-line"><span class="ln">330</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">331</span><span class="lc">    ax1.plot(t, c_raw, color=&quot;#94a3b8&quot;, linestyle=&quot;--&quot;, linewidth=1.3, label=&quot;Tanpa Intervensi ($C_t^{\\mathrm{raw}}$)&quot;)</span></div><div class="code-line"><span class="ln">332</span><span class="lc">    ax1.plot(t, c_2a, color=&quot;#1d4ed8&quot;, linewidth=1.9, label=&quot;Bagian 2A: Kondisi Normal&quot;)</span></div><div class="code-line"><span class="ln">333</span><span class="lc">    ax1.plot(t, c_2b, color=&quot;#dc2626&quot;, linewidth=1.7, linestyle=&quot;-.&quot;, label=&quot;Bagian 2B: Skenario 3 (Bengkel 15-siklus &amp; Anti-Konsekutif)&quot;)</span></div><div class="code-line"><span class="ln">334</span><span class="lc">    ax1.axhline(CAP_MIN, color=&quot;#0f172a&quot;, linestyle=&quot;:&quot;, linewidth=1.2, label=&quot;Batas Aman Minimum (70%)&quot;)</span></div><div class="code-line"><span class="ln">335</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">336</span><span class="lc">    for cyc in res_2a[&quot;replacement_cycles&quot;]:</span></div><div class="code-line"><span class="ln">337</span><span class="lc">        idx = cyc - 1</span></div><div class="code-line"><span class="ln">338</span><span class="lc">        ax1.scatter([cyc], [c_2a[idx]], color=&quot;#1d4ed8&quot;, s=55, zorder=5, edgecolor=&quot;white&quot;, linewidth=1.0)</span></div><div class="code-line"><span class="ln">339</span><span class="lc">        ax1.axvline(cyc, color=&quot;#1d4ed8&quot;, alpha=0.22, linewidth=1.0)</span></div><div class="code-line"><span class="ln">340</span><span class="lc">        ax1.annotate(</span></div><div class="code-line"><span class="ln">341</span><span class="lc">            f&quot;Ganti 2A (t={cyc})&quot;,</span></div><div class="code-line"><span class="ln">342</span><span class="lc">            xy=(cyc, c_2a[idx]),</span></div><div class="code-line"><span class="ln">343</span><span class="lc">            xytext=(cyc - 33, 98.5),</span></div><div class="code-line"><span class="ln">344</span><span class="lc">            fontsize=8.5,</span></div><div class="code-line"><span class="ln">345</span><span class="lc">            fontweight=&quot;bold&quot;,</span></div><div class="code-line"><span class="ln">346</span><span class="lc">            color=&quot;#1e3a8a&quot;,</span></div><div class="code-line"><span class="ln">347</span><span class="lc">            bbox={&quot;boxstyle&quot;: &quot;round,pad=0.25&quot;, &quot;facecolor&quot;: &quot;white&quot;, &quot;edgecolor&quot;: &quot;#93c5fd&quot;, &quot;alpha&quot;: 0.92},</span></div><div class="code-line"><span class="ln">348</span><span class="lc">            arrowprops={&quot;arrowstyle&quot;: &quot;-&gt;&quot;, &quot;color&quot;: &quot;#1d4ed8&quot;, &quot;lw&quot;: 0.9},</span></div><div class="code-line"><span class="ln">349</span><span class="lc">        )</span></div><div class="code-line"><span class="ln">350</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">351</span><span class="lc">    for cyc in res_2b[&quot;replacement_cycles&quot;]:</span></div><div class="code-line"><span class="ln">352</span><span class="lc">        idx = cyc - 1</span></div><div class="code-line"><span class="ln">353</span><span class="lc">        ax1.scatter([cyc], [c_2b[idx]], color=&quot;#dc2626&quot;, marker=&quot;D&quot;, s=48, zorder=6, edgecolor=&quot;white&quot;, linewidth=1.0)</span></div><div class="code-line"><span class="ln">354</span><span class="lc">        ax1.axvline(cyc, color=&quot;#dc2626&quot;, alpha=0.22, linestyle=&quot;--&quot;, linewidth=1.0)</span></div><div class="code-line"><span class="ln">355</span><span class="lc">        ax1.annotate(</span></div><div class="code-line"><span class="ln">356</span><span class="lc">            f&quot;Ganti 2B (t={cyc})&quot;,</span></div><div class="code-line"><span class="ln">357</span><span class="lc">            xy=(cyc, c_2b[idx]),</span></div><div class="code-line"><span class="ln">358</span><span class="lc">            xytext=(cyc + 9, 98.5),</span></div><div class="code-line"><span class="ln">359</span><span class="lc">            fontsize=8.5,</span></div><div class="code-line"><span class="ln">360</span><span class="lc">            fontweight=&quot;bold&quot;,</span></div><div class="code-line"><span class="ln">361</span><span class="lc">            color=&quot;#991b1b&quot;,</span></div><div class="code-line"><span class="ln">362</span><span class="lc">            bbox={&quot;boxstyle&quot;: &quot;round,pad=0.25&quot;, &quot;facecolor&quot;: &quot;white&quot;, &quot;edgecolor&quot;: &quot;#fca5a5&quot;, &quot;alpha&quot;: 0.92},</span></div><div class="code-line"><span class="ln">363</span><span class="lc">            arrowprops={&quot;arrowstyle&quot;: &quot;-&gt;&quot;, &quot;color&quot;: &quot;#dc2626&quot;, &quot;lw&quot;: 0.9},</span></div><div class="code-line"><span class="ln">364</span><span class="lc">        )</span></div><div class="code-line"><span class="ln">365</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">366</span><span class="lc">    ax1.set_ylabel(&quot;Kapasitas Efektif (%)&quot;)</span></div><div class="code-line"><span class="ln">367</span><span class="lc">    ax1.set_ylim(52, 105)</span></div><div class="code-line"><span class="ln">368</span><span class="lc">    ax1.grid(True, linestyle=&quot;--&quot;, alpha=0.35)</span></div><div class="code-line"><span class="ln">369</span><span class="lc">    ax1.legend(loc=&quot;lower left&quot;, frameon=True, facecolor=&quot;white&quot;, framealpha=0.92, fontsize=8.5)</span></div><div class="code-line"><span class="ln">370</span><span class="lc">    ax1.set_title(&quot;Profil Kapasitas Baterai Data_3 (T = 180 Siklus): Bagian 2A vs Bagian 2B&quot;, fontsize=11, fontweight=&quot;bold&quot;, pad=8)</span></div><div class="code-line"><span class="ln">371</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">372</span><span class="lc">    # Panel bawah: posisi siklus Fast Charging</span></div><div class="code-line"><span class="ln">373</span><span class="lc">    z_2a = np.array(res_2a[&quot;z&quot;])</span></div><div class="code-line"><span class="ln">374</span><span class="lc">    z_2b = np.array(res_2b[&quot;z&quot;])</span></div><div class="code-line"><span class="ln">375</span><span class="lc">    fast_t_2a = t[z_2a == 1]</span></div><div class="code-line"><span class="ln">376</span><span class="lc">    fast_t_2b = t[z_2b == 1]</span></div><div class="code-line"><span class="ln">377</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">378</span><span class="lc">    ax2.vlines(fast_t_2a, 0.55, 0.95, color=&quot;#1d4ed8&quot;, linewidth=1.4, label=f&quot;Fast Charging 2A ({len(fast_t_2a)} siklus)&quot;)</span></div><div class="code-line"><span class="ln">379</span><span class="lc">    ax2.vlines(fast_t_2b, 0.05, 0.45, color=&quot;#dc2626&quot;, linewidth=1.4, label=f&quot;Fast Charging 2B ({len(fast_t_2b)} siklus)&quot;)</span></div><div class="code-line"><span class="ln">380</span><span class="lc">    ax2.set_yticks([0.25, 0.75])</span></div><div class="code-line"><span class="ln">381</span><span class="lc">    ax2.set_yticklabels([&quot;Skenario 3 (2B)&quot;, &quot;Normal (2A)&quot;])</span></div><div class="code-line"><span class="ln">382</span><span class="lc">    ax2.set_ylim(0, 1.0)</span></div><div class="code-line"><span class="ln">383</span><span class="lc">    ax2.set_xlim(1, 180)</span></div><div class="code-line"><span class="ln">384</span><span class="lc">    ax2.set_xlabel(&quot;Siklus Operasi (t)&quot;)</span></div><div class="code-line"><span class="ln">385</span><span class="lc">    ax2.grid(True, axis=&quot;x&quot;, linestyle=&quot;--&quot;, alpha=0.35)</span></div><div class="code-line"><span class="ln">386</span><span class="lc">    ax2.legend(loc=&quot;upper right&quot;, frameon=True, facecolor=&quot;white&quot;, framealpha=0.92, fontsize=8)</span></div><div class="code-line"><span class="ln">387</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">388</span><span class="lc">    fig.tight_layout()</span></div><div class="code-line"><span class="ln">389</span><span class="lc">    fig.savefig(out_path, dpi=220)</span></div><div class="code-line"><span class="ln">390</span><span class="lc">    plt.close(fig)</span></div><div class="code-line"><span class="ln">391</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">392</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">393</span><span class="lc">def verify_solutions(data: dict[str, np.ndarray], res_stage1: dict, res_2a: dict, res_2b: dict) -&gt; None:</span></div><div class="code-line"><span class="ln">394</span><span class="lc">    &quot;&quot;&quot;Validasi seluruh kendala matematis Tahap 1 dan Tahap 2.&quot;&quot;&quot;</span></div><div class="code-line"><span class="ln">395</span><span class="lc">    for key in (&quot;stage1a&quot;, &quot;stage1b&quot;):</span></div><div class="code-line"><span class="ln">396</span><span class="lc">        s = res_stage1[key]</span></div><div class="code-line"><span class="ln">397</span><span class="lc">        assert abs(s[&quot;total_cost&quot;] - s[&quot;hungarian&quot;][&quot;total_cost&quot;]) &lt; 1e-6</span></div><div class="code-line"><span class="ln">398</span><span class="lc">        assert len({p[0] for p in s[&quot;pairs&quot;]}) == 4</span></div><div class="code-line"><span class="ln">399</span><span class="lc">        assert len({p[1] for p in s[&quot;pairs&quot;]}) == 4</span></div><div class="code-line"><span class="ln">400</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">401</span><span class="lc">    T = len(data[&quot;t&quot;])</span></div><div class="code-line"><span class="ln">402</span><span class="lc">    for label, res, is_s3 in [(&quot;2A&quot;, res_2a, False), (&quot;2B&quot;, res_2b, True)]:</span></div><div class="code-line"><span class="ln">403</span><span class="lc">        y, z, c = res[&quot;y&quot;], res[&quot;z&quot;], res[&quot;C&quot;]</span></div><div class="code-line"><span class="ln">404</span><span class="lc">        assert sum(y) &lt;= MAX_REPLACEMENTS, f&quot;{label}: kuota ganti terlampaui&quot;</span></div><div class="code-line"><span class="ln">405</span><span class="lc">        assert sum(z) &lt;= math.floor(FAST_SHARE_LIMIT * T), f&quot;{label}: kuota fast charging terlampaui&quot;</span></div><div class="code-line"><span class="ln">406</span><span class="lc">        for idx in range(T):</span></div><div class="code-line"><span class="ln">407</span><span class="lc">            assert CAP_MIN - 1e-6 &lt;= c[idx] &lt;= CAP_MAX + 1e-6, f&quot;{label}: kapasitas t={idx+1} di luar [70, 100]&quot;</span></div><div class="code-line"><span class="ln">408</span><span class="lc">            prev_c = CAP_MAX if idx == 0 else c[idx - 1]</span></div><div class="code-line"><span class="ln">409</span><span class="lc">            expected_c = CAP_MAX if y[idx] == 1 else prev_c - data[&quot;delta&quot;][idx] - GAMMA_FAST * z[idx]</span></div><div class="code-line"><span class="ln">410</span><span class="lc">            assert abs(c[idx] - expected_c) &lt; 1e-6, f&quot;{label}: dinamika kapasitas t={idx+1} tidak cocok&quot;</span></div><div class="code-line"><span class="ln">411</span><span class="lc">            if is_s3 and (idx + 1) % WORKSHOP_INTERVAL != 0:</span></div><div class="code-line"><span class="ln">412</span><span class="lc">                assert y[idx] == 0, f&quot;{label}: penggantian di luar kelipatan 15 pada t={idx+1}&quot;</span></div><div class="code-line"><span class="ln">413</span><span class="lc">        if is_s3:</span></div><div class="code-line"><span class="ln">414</span><span class="lc">            for idx in range(T - 1):</span></div><div class="code-line"><span class="ln">415</span><span class="lc">                assert z[idx] + z[idx + 1] &lt;= 1, f&quot;{label}: fast charging berurutan di t={idx+1}&quot;</span></div><div class="code-line"><span class="ln">416</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">417</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">418</span><span class="lc">def main() -&gt; None:</span></div><div class="code-line"><span class="ln">419</span><span class="lc">    OUT_DIR.mkdir(parents=True, exist_ok=True)</span></div><div class="code-line"><span class="ln">420</span><span class="lc">    cost_matrix, data3 = load_dataset(DATA_FILE)</span></div><div class="code-line"><span class="ln">421</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">422</span><span class="lc">    # Verifikasi konsistensi delta_t terhadap C_raw_{t-1} - C_raw_t</span></div><div class="code-line"><span class="ln">423</span><span class="lc">    calc_delta = np.zeros_like(data3[&quot;c_raw&quot;])</span></div><div class="code-line"><span class="ln">424</span><span class="lc">    calc_delta[1:] = data3[&quot;c_raw&quot;][:-1] - data3[&quot;c_raw&quot;][1:]</span></div><div class="code-line"><span class="ln">425</span><span class="lc">    max_delta_diff = float(np.max(np.abs(calc_delta - data3[&quot;delta&quot;])))</span></div><div class="code-line"><span class="ln">426</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">427</span><span class="lc">    res_stage1 = solve_stage1(cost_matrix)</span></div><div class="code-line"><span class="ln">428</span><span class="lc">    res_2a = solve_stage2_ilp(data3, scenario3=False)</span></div><div class="code-line"><span class="ln">429</span><span class="lc">    res_2b = solve_stage2_ilp(data3, scenario3=True)</span></div><div class="code-line"><span class="ln">430</span><span class="lc">    verify_solutions(data3, res_stage1, res_2a, res_2b)</span></div><div class="code-line"><span class="ln">431</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">432</span><span class="lc">    make_capacity_plot(data3, res_2a, res_2b, OUT_DIR / &quot;profil_kapasitas_data3.png&quot;)</span></div><div class="code-line"><span class="ln">433</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">434</span><span class="lc">    summary = {</span></div><div class="code-line"><span class="ln">435</span><span class="lc">        &quot;max_delta_diff&quot;: max_delta_diff,</span></div><div class="code-line"><span class="ln">436</span><span class="lc">        &quot;stage1&quot;: res_stage1,</span></div><div class="code-line"><span class="ln">437</span><span class="lc">        &quot;stage2a&quot;: res_2a,</span></div><div class="code-line"><span class="ln">438</span><span class="lc">        &quot;stage2b&quot;: res_2b,</span></div><div class="code-line"><span class="ln">439</span><span class="lc">        &quot;delta_z2&quot;: res_2b[&quot;total_cost&quot;] - res_2a[&quot;total_cost&quot;],</span></div><div class="code-line"><span class="ln">440</span><span class="lc">    }</span></div><div class="code-line"><span class="ln">441</span><span class="lc">    (OUT_DIR / &quot;results_summary.json&quot;).write_text(json.dumps(summary, indent=2), encoding=&quot;utf-8&quot;)</span></div><div class="code-line"><span class="ln">442</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">443</span><span class="lc">    print(f&quot;Verifikasi delta_t max diff: {max_delta_diff:.6f}&quot;)</span></div><div class="code-line"><span class="ln">444</span><span class="lc">    print(&quot;\n=== TAHAP 1A (Normal) ===&quot;)</span></div><div class="code-line"><span class="ln">445</span><span class="lc">    for b, r, c in res_stage1[&quot;stage1a&quot;][&quot;pairs&quot;]:</span></div><div class="code-line"><span class="ln">446</span><span class="lc">        print(f&quot;  {b} -&gt; {r} : {c:.0f}&quot;)</span></div><div class="code-line"><span class="ln">447</span><span class="lc">    print(f&quot;  Total Z_1A = {res_stage1[&#x27;stage1a&#x27;][&#x27;total_cost&#x27;]:.0f} (Hungarian = {res_stage1[&#x27;stage1a&#x27;][&#x27;hungarian&#x27;][&#x27;total_cost&#x27;]:.0f})&quot;)</span></div><div class="code-line"><span class="ln">448</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">449</span><span class="lc">    print(&quot;\n=== TAHAP 1B (Skenario 3: Baterai_2 Absen, Dummy M=500) ===&quot;)</span></div><div class="code-line"><span class="ln">450</span><span class="lc">    for b, r, c in res_stage1[&quot;stage1b&quot;][&quot;pairs&quot;]:</span></div><div class="code-line"><span class="ln">451</span><span class="lc">        print(f&quot;  {b} -&gt; {r} : {c:.0f}&quot;)</span></div><div class="code-line"><span class="ln">452</span><span class="lc">    print(f&quot;  Total Z_1B = {res_stage1[&#x27;stage1b&#x27;][&#x27;total_cost&#x27;]:.0f} (Hungarian = {res_stage1[&#x27;stage1b&#x27;][&#x27;hungarian&#x27;][&#x27;total_cost&#x27;]:.0f})&quot;)</span></div><div class="code-line"><span class="ln">453</span><span class="lc">    print(f&quot;  Delta Z_1 = {res_stage1[&#x27;delta_z1&#x27;]:.0f}&quot;)</span></div><div class="code-line"><span class="ln">454</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">455</span><span class="lc">    print(&quot;\n=== TAHAP 2A (Data_3 Normal) ===&quot;)</span></div><div class="code-line"><span class="ln">456</span><span class="lc">    print(f&quot;  Siklus Ganti (y_t=1): {res_2a[&#x27;replacement_cycles&#x27;]}&quot;)</span></div><div class="code-line"><span class="ln">457</span><span class="lc">    print(f&quot;  Jumlah Fast Charging: {res_2a[&#x27;fast_count&#x27;]}/{len(data3[&#x27;t&#x27;])} ({res_2a[&#x27;fast_pct&#x27;]:.2f}%, batas {res_2a[&#x27;fast_limit&#x27;]})&quot;)</span></div><div class="code-line"><span class="ln">458</span><span class="lc">    print(f&quot;  Kapasitas min: {res_2a[&#x27;min_capacity&#x27;]:.2f}% (t={res_2a[&#x27;min_capacity_cycle&#x27;]}), akhir: {res_2a[&#x27;final_capacity&#x27;]:.2f}%&quot;)</span></div><div class="code-line"><span class="ln">459</span><span class="lc">    print(f&quot;  Biaya Normal={res_2a[&#x27;cost_normal&#x27;]:.2f}, Fast={res_2a[&#x27;cost_fast&#x27;]:.2f}, Ganti={res_2a[&#x27;cost_replacement&#x27;]:.2f}, Total Z_2A={res_2a[&#x27;total_cost&#x27;]:.2f}&quot;)</span></div><div class="code-line"><span class="ln">460</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">461</span><span class="lc">    print(&quot;\n=== TAHAP 2B (Data_3 Skenario 3) ===&quot;)</span></div><div class="code-line"><span class="ln">462</span><span class="lc">    print(f&quot;  Siklus Ganti (y_t=1): {res_2b[&#x27;replacement_cycles&#x27;]}&quot;)</span></div><div class="code-line"><span class="ln">463</span><span class="lc">    print(f&quot;  Jumlah Fast Charging: {res_2b[&#x27;fast_count&#x27;]}/{len(data3[&#x27;t&#x27;])} ({res_2b[&#x27;fast_pct&#x27;]:.2f}%, batas {res_2b[&#x27;fast_limit&#x27;]})&quot;)</span></div><div class="code-line"><span class="ln">464</span><span class="lc">    print(f&quot;  Kapasitas min: {res_2b[&#x27;min_capacity&#x27;]:.2f}% (t={res_2b[&#x27;min_capacity_cycle&#x27;]}), akhir: {res_2b[&#x27;final_capacity&#x27;]:.2f}%&quot;)</span></div><div class="code-line"><span class="ln">465</span><span class="lc">    print(f&quot;  Biaya Normal={res_2b[&#x27;cost_normal&#x27;]:.2f}, Fast={res_2b[&#x27;cost_fast&#x27;]:.2f}, Ganti={res_2b[&#x27;cost_replacement&#x27;]:.2f}, Total Z_2B={res_2b[&#x27;total_cost&#x27;]:.2f}&quot;)</span></div><div class="code-line"><span class="ln">466</span><span class="lc">    print(f&quot;  Delta Z_2 = {summary[&#x27;delta_z2&#x27;]:.2f}&quot;)</span></div><div class="code-line"><span class="ln">467</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">468</span><span class="lc">&nbsp;</span></div><div class="code-line"><span class="ln">469</span><span class="lc">if __name__ == &quot;__main__&quot;:</span></div><div class="code-line"><span class="ln">470</span><span class="lc">    main()</span></div></div>
 
 </body>
 </html>

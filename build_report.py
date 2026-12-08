@@ -1,4 +1,4 @@
-"""Bangun laporan HTML dan render ke PDF menggunakan Chromium headless."""
+"""Bangun laporan HTML akademis dan render ke PDF menggunakan Chromium headless."""
 
 from pathlib import Path
 import html
@@ -23,7 +23,23 @@ def fmt_num(val: float, decimals: int = 2) -> str:
     return formatted.replace(",", "_").replace(".", ",").replace("_", ".")
 
 
-def render_matrix_table(matrix: list[list[float]], row_labels: list[str], col_labels: list[str], caption: str, highlight_pairs: list[tuple[int, int]] | None = None) -> str:
+def sigma_html(top: str, bot: str) -> str:
+    return (
+        f'<span class="sigma-box">'
+        f'<span class="sig-top">{top}</span>'
+        f'<span class="sig-sym">&sum;</span>'
+        f'<span class="sig-bot">{bot}</span>'
+        f'</span>'
+    )
+
+
+def render_matrix_table(
+    matrix: list[list[float]],
+    row_labels: list[str],
+    col_labels: list[str],
+    caption: str,
+    highlight_pairs: list[tuple[int, int]] | None = None,
+) -> str:
     pair_set = set(tuple(p) for p in highlight_pairs) if highlight_pairs else set()
     headers = "".join(f"<th>{html.escape(c)}</th>" for c in col_labels)
     body_rows = []
@@ -40,6 +56,20 @@ def render_matrix_table(matrix: list[list[float]], row_labels: list[str], col_la
         f'<table class="mat-tbl"><thead><tr><th>Unit / Rute</th>{headers}</tr></thead>'
         f'<tbody>{"".join(body_rows)}</tbody></table></div>'
     )
+
+
+def render_numbered_code(source_code: str) -> str:
+    lines = source_code.rstrip("\n").splitlines()
+    rows = []
+    for idx, line in enumerate(lines, 1):
+        escaped = html.escape(line) if line else "&nbsp;"
+        rows.append(
+            f'<div class="code-line">'
+            f'<span class="ln">{idx}</span>'
+            f'<span class="lc">{escaped}</span>'
+            f'</div>'
+        )
+    return '<div class="code-wrap">' + "".join(rows) + "</div>"
 
 
 def build_html(summary: dict, source_code: str) -> str:
@@ -59,7 +89,7 @@ def build_html(summary: dict, source_code: str) -> str:
     short_rows_1b = ["Baterai_1", "Baterai_3", "Baterai_4", "Dummy"]
 
     mat_1a_html = (
-        '<p class="mat-group-title"><b>Ringkasan Langkah Reduksi Metode Hungarian: Bagian 1A (Kondisi Normal)</b></p>'
+        '<p class="mat-group-title"><b>Langkah Reduksi Metode Hungarian pada Bagian 1A (Kondisi Normal)</b></p>'
         '<div class="matrix-grid">'
         + render_matrix_table(h1a["initial"], short_rows_1a, short_routes, "1. Matriks Awal (<i>c<sub>ij</sub></i>)")
         + render_matrix_table(h1a["after_row"], short_rows_1a, short_routes, f"2. Reduksi Baris (min: {', '.join(str(int(x)) for x in h1a['row_mins'])})")
@@ -69,9 +99,9 @@ def build_html(summary: dict, source_code: str) -> str:
     )
 
     mat_1b_html = (
-        '<p class="mat-group-title"><b>Ringkasan Langkah Reduksi Metode Hungarian: Bagian 1B (Skenario 3, Dummy M = 500)</b></p>'
+        '<p class="mat-group-title"><b>Langkah Reduksi Metode Hungarian pada Bagian 1B (Skenario 3, Dummy M = 500)</b></p>'
         '<div class="matrix-grid">'
-        + render_matrix_table(h1b["initial"], short_rows_1b, short_routes, "1. Matriks Awal Skenario 3 (M = 500)")
+        + render_matrix_table(h1b["initial"], short_rows_1b, short_routes, "1. Matriks Awal Skenario 3 (<i>M</i> = 500)")
         + render_matrix_table(h1b["after_row"], short_rows_1b, short_routes, f"2. Reduksi Baris (min: {', '.join(str(int(x)) for x in h1b['row_mins'])})")
         + render_matrix_table(h1b["adjustments"][0]["matrix"], short_rows_1b, short_routes, f"3. Iterasi 1 (2 garis, &theta; = {h1b['adjustments'][0]['theta']:.0f})")
         + render_matrix_table(h1b["final_reduced"], short_rows_1b, short_routes, f"4. Akhir (3 garis, &theta; = {h1b['adjustments'][1]['theta']:.0f})", h1b["matching"])
@@ -96,7 +126,7 @@ def build_html(summary: dict, source_code: str) -> str:
     diff_fast = s2b["cost_fast"] - s2a["cost_fast"]
     diff_rep = s2b["cost_replacement"] - s2a["cost_replacement"]
 
-    code_escaped = html.escape(source_code)
+    code_html = render_numbered_code(source_code)
 
     return f"""<!DOCTYPE html>
 <html lang="id">
@@ -106,7 +136,19 @@ def build_html(summary: dict, source_code: str) -> str:
 <style>
   @page {{
     size: A4;
-    margin: 20mm 20mm 20mm 20mm;
+    margin: 22mm 22mm 20mm 22mm;
+    @top-left {{
+      content: "Laporan Studi Kasus Teknik Optimasi";
+      font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }}
+    @top-right {{
+      content: "Kelompok 11 (Data_3 | Skenario 3)";
+      font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }}
     @bottom-center {{
       content: "Halaman " counter(page);
       font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
@@ -115,105 +157,117 @@ def build_html(summary: dict, source_code: str) -> str:
     }}
   }}
   @page :first {{
+    margin: 22mm 24mm 20mm 24mm;
+    @top-left {{ content: none; }}
+    @top-right {{ content: none; }}
     @bottom-center {{ content: none; }}
   }}
   * {{ box-sizing: border-box; }}
   body {{
     font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
     font-size: 10.5pt;
-    line-height: 1.5;
+    line-height: 1.55;
     color: #0f172a;
     margin: 0;
   }}
+
+  /* Halaman Sampul Klasik Akademis */
   .cover {{
     page-break-after: always;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    min-height: 252mm;
+    min-height: 250mm;
     text-align: center;
-    padding: 8mm 6mm;
+    padding: 4mm 0;
   }}
-  .cover-top h3 {{
-    margin: 0;
-    font-size: 13pt;
-    letter-spacing: 0.4px;
+  .cover-top .label {{
+    font-size: 12pt;
+    font-weight: bold;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
+    margin: 0;
   }}
-  .cover-top p {{
+  .cover-top .course {{
+    font-size: 11pt;
     margin: 4px 0 0 0;
-    font-size: 10.5pt;
-    color: #334155;
+    color: #1e293b;
   }}
   .cover-title {{
-    margin: 12mm 0;
-  }}
-  .cover-title .tag {{
-    display: inline-block;
-    border: 1px solid #1e3a8a;
-    color: #1e3a8a;
-    padding: 3px 12px;
-    font-size: 9.5pt;
-    font-weight: bold;
-    letter-spacing: 0.6px;
-    margin-bottom: 10px;
+    margin: 6mm 0;
   }}
   .cover-title h1 {{
-    font-size: 16pt;
-    line-height: 1.35;
+    font-size: 15.5pt;
+    line-height: 1.4;
     margin: 0 auto;
-    max-width: 155mm;
-    color: #0f172a;
+    max-width: 154mm;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
   }}
   .cover-title .sub {{
-    margin-top: 8px;
+    margin-top: 10px;
     font-size: 11pt;
+    font-style: italic;
     color: #334155;
   }}
   .cover-logo img {{
-    width: 44mm;
+    width: 46mm;
     height: auto;
   }}
-  .cover-meta {{
+  .cover-authors {{
     width: 100%;
-    max-width: 140mm;
-    border-top: 1.5px solid #0f172a;
-    border-bottom: 1.5px solid #0f172a;
-    padding: 10px 0;
-    text-align: left;
-    font-size: 10.5pt;
+    max-width: 128mm;
+    font-size: 11pt;
   }}
-  .cover-meta table {{
+  .cover-authors .by {{
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 10pt;
+    letter-spacing: 0.5px;
+  }}
+  .cover-authors table {{
     width: 100%;
     border-collapse: collapse;
+    margin: 0 auto 12px auto;
   }}
-  .cover-meta td {{
+  .cover-authors td {{
     padding: 3px 6px;
-    vertical-align: top;
+    text-align: left;
   }}
-  .cover-meta td.lbl {{
-    width: 44mm;
-    font-weight: bold;
+  .cover-authors td.nim {{
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    width: 34mm;
+  }}
+  .cover-lecturer {{
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #94a3b8;
+    font-size: 10pt;
+    color: #1e293b;
   }}
   .cover-bottom {{
     font-size: 11pt;
     font-weight: bold;
-    line-height: 1.4;
+    line-height: 1.45;
+    text-transform: uppercase;
   }}
 
+  /* Heading dan Paragraf */
   h1.sec {{
     font-size: 13pt;
     color: #0f172a;
     border-bottom: 1.5px solid #1e3a8a;
     padding-bottom: 3px;
-    margin: 16px 0 8px 0;
+    margin: 14px 0 8px 0;
     page-break-after: avoid;
   }}
   h2.subsec {{
     font-size: 11pt;
     color: #1e3a8a;
-    margin: 12px 0 6px 0;
+    margin: 12px 0 5px 0;
     page-break-after: avoid;
   }}
   p {{
@@ -222,33 +276,112 @@ def build_html(summary: dict, source_code: str) -> str:
   }}
   ul, ol {{
     margin: 4px 0 10px 0;
-    padding-left: 18px;
+    padding-left: 20px;
   }}
   li {{ margin-bottom: 3px; }}
-  .math-block {{
+  code {{
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+    font-size: 9pt;
+    background: #f1f5f9;
+    padding: 1px 3px;
+    border-radius: 2px;
+  }}
+
+  /* Matematika ala LaTeX */
+  .math-sym {{
+    font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+    font-size: 9.8pt;
+  }}
+  .eq-box {{
     background: #f8fafc;
-    border-left: 3px solid #1e3a8a;
-    padding: 7px 12px;
-    margin: 6px 0 10px 0;
-    font-size: 10pt;
+    border-left: 2.5px solid #1e3a8a;
+    padding: 8px 12px;
+    margin: 8px 0 10px 0;
     page-break-inside: avoid;
   }}
-  .math-line {{
-    margin: 3px 0;
+  .eq-row {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0;
+    gap: 10px;
+  }}
+  .eq-expr {{
+    flex: 1;
+    text-align: center;
+    font-size: 10.5pt;
+  }}
+  .eq-expr-left {{
+    flex: 1;
+    text-align: left;
+    font-size: 10pt;
+  }}
+  .eq-num {{
+    width: 28px;
+    text-align: right;
+    font-size: 9.5pt;
+    color: #475569;
+  }}
+  .sigma-box {{
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.0;
+    margin: 0 2px;
+  }}
+  .sig-top, .sig-bot {{
+    font-size: 7pt;
+    font-style: normal;
+  }}
+  .sig-sym {{
+    font-size: 13pt;
+    line-height: 0.95;
+  }}
+  .cases-wrap {{
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    text-align: left;
+  }}
+  .cases-brace {{
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 25pt;
+    font-weight: 200;
+    line-height: 1;
+    margin: 0 5px 0 3px;
+  }}
+  .cases-lines {{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 10pt;
+  }}
+
+  /* Tabel Ilmiah (Judul di Atas) */
+  .tbl-cap {{
+    font-size: 9.5pt;
+    font-weight: bold;
+    color: #0f172a;
+    margin: 8px 0 4px 0;
+    page-break-after: avoid;
   }}
   table.data-tbl {{
     width: 100%;
     border-collapse: collapse;
-    margin: 8px 0 12px 0;
-    font-size: 9.5pt;
+    margin: 0 0 10px 0;
+    font-size: 9.3pt;
     page-break-inside: avoid;
   }}
   table.data-tbl th, table.data-tbl td {{
-    border: 1px solid #cbd5e1;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
     padding: 5px 7px;
   }}
   table.data-tbl thead th {{
-    background: #eff6ff;
+    border-top: 1.5px solid #0f172a;
+    border-bottom: 1.5px solid #0f172a;
+    background: #f8fafc;
     color: #0f172a;
     text-align: left;
   }}
@@ -258,8 +391,12 @@ def build_html(summary: dict, source_code: str) -> str:
   }}
   table.data-tbl tr.tot-row td {{
     font-weight: bold;
+    border-top: 1.5px solid #0f172a;
+    border-bottom: 1.5px solid #0f172a;
     background: #f8fafc;
   }}
+
+  /* Matriks Hungarian */
   .mat-group-title {{
     margin: 10px 0 4px 0;
     font-size: 9.5pt;
@@ -270,7 +407,7 @@ def build_html(summary: dict, source_code: str) -> str:
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin: 6px 0 10px 0;
+    margin: 4px 0 10px 0;
     page-break-inside: avoid;
   }}
   .matrix-box {{
@@ -303,6 +440,8 @@ def build_html(summary: dict, source_code: str) -> str:
     font-weight: bold;
     color: #1e3a8a;
   }}
+
+  /* Gambar */
   .fig-box {{
     margin: 10px 0;
     text-align: center;
@@ -310,7 +449,7 @@ def build_html(summary: dict, source_code: str) -> str:
   }}
   .fig-box img {{
     width: 100%;
-    max-width: 168mm;
+    max-width: 164mm;
     border: 1px solid #cbd5e1;
   }}
   .fig-cap {{
@@ -319,15 +458,37 @@ def build_html(summary: dict, source_code: str) -> str:
     margin-top: 4px;
   }}
   .page-break {{ page-break-before: always; }}
-  pre.code-box {{
-    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
-    font-size: 7.4pt;
-    line-height: 1.35;
-    background: #f8fafc;
+
+  /* Lampiran Kode Bernomor Baris */
+  .code-wrap {{
     border: 1px solid #cbd5e1;
-    padding: 8px 10px;
+    background: #f8fafc;
+    padding: 6px 0;
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+    font-size: 6.9pt;
+    line-height: 1.35;
+  }}
+  .code-line {{
+    display: flex;
+    padding: 0 8px 0 0;
+  }}
+  .code-line:nth-child(even) {{
+    background: #f1f5f9;
+  }}
+  .ln {{
+    width: 28px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 7px;
+    color: #64748b;
+    border-right: 1px solid #cbd5e1;
+    margin-right: 8px;
+    user-select: none;
+  }}
+  .lc {{
     white-space: pre-wrap;
     word-break: break-word;
+    flex: 1;
   }}
   .note-small {{
     font-size: 8.8pt;
@@ -339,33 +500,34 @@ def build_html(summary: dict, source_code: str) -> str:
 
 <section class="cover">
   <div class="cover-top">
-    <h3>Universitas Negeri Surabaya</h3>
-    <p>Fakultas Matematika dan Ilmu Pengetahuan Alam &bull; Program Studi S1 Sains Data</p>
+    <p class="label">Laporan Take-Home Case Study</p>
+    <p class="course">Mata Kuliah Teknik Optimasi &bull; Semester Gasal 2026/2027</p>
   </div>
 
   <div class="cover-title">
-    <div class="tag">TAKE-HOME CASE STUDY &bull; SEMESTER GASAL 2026/2027</div>
     <h1>Optimasi Penugasan Armada dan Penjadwalan Penggantian serta Mode Pengisian Baterai Kendaraan Listrik (EV)</h1>
-    <div class="sub">Studi Kasus Kelompok 11: Dataset <code>Data_3</code> dan Skenario 3 (Pembatasan Jadwal Bengkel dan Kapasitas Gardu)</div>
+    <div class="sub">Kelompok 11: Dataset <code>Data_3</code> dan Skenario 3 (Pembatasan Jadwal Bengkel dan Kapasitas Gardu)</div>
   </div>
 
   <div class="cover-logo">
     <img src="assets/logo_unesa.png" alt="Logo UNESA">
   </div>
 
-  <div class="cover-meta">
+  <div class="cover-authors">
+    <div class="by">Disusun oleh Kelompok 11</div>
     <table>
-      <tr><td class="lbl">Mata Kuliah</td><td>: Teknik Optimasi</td></tr>
-      <tr><td class="lbl">Dosen Pengampu</td><td>: Dr. Belgis Ainatul Iza, S.Si., M.Mat.</td></tr>
-      <tr><td class="lbl">Kelompok</td><td>: Kelompok 11 (Skenario 3, Dataset <code>Data_3</code>)</td></tr>
-      <tr><td class="lbl">Anggota 1</td><td>: {html.escape(MEMBERS[0]['name'])} (NIM: {html.escape(MEMBERS[0]['nim'])})</td></tr>
-      <tr><td class="lbl">Anggota 2</td><td>: {html.escape(MEMBERS[1]['name'])} (NIM: {html.escape(MEMBERS[1]['nim'])})</td></tr>
+      <tr><td>1. {html.escape(MEMBERS[0]['name'])}</td><td class="nim">NIM {html.escape(MEMBERS[0]['nim'])}</td></tr>
+      <tr><td>2. {html.escape(MEMBERS[1]['name'])}</td><td class="nim">NIM {html.escape(MEMBERS[1]['nim'])}</td></tr>
     </table>
+    <div class="cover-lecturer">
+      Dosen Pengampu: <b>Dr. Belgis Ainatul Iza, S.Si., M.Mat.</b>
+    </div>
   </div>
 
   <div class="cover-bottom">
-    PROGRAM STUDI S1 SAINS DATA<br>
-    UNIVERSITAS NEGERI SURABAYA<br>
+    Program Studi S1 Sains Data<br>
+    Fakultas Matematika dan Ilmu Pengetahuan Alam<br>
+    Universitas Negeri Surabaya<br>
     2026
   </div>
 </section>
@@ -374,46 +536,93 @@ def build_html(summary: dict, source_code: str) -> str:
 
 <h2 class="subsec">1.1 Tahap 1: Masalah Penugasan Armada (Assignment Problem)</h2>
 <p>
-  Tahap 1 memasangkan empat unit paket baterai <i>i</i> &isin; {{1, 2, 3, 4}} (<code>Baterai_1</code> sampai <code>Baterai_4</code>) ke empat rute pengiriman <i>j</i> &isin; {{1, 2, 3, 4}} (<code>Rute_A</code> sampai <code>Rute_D</code>) berdasarkan biaya operasional <i>c<sub>ij</sub></i> (dalam ribu Rupiah) pada sheet <code>Matriks_Penugasan</code>.
+  Pada Tahap 1, kami memasangkan empat unit paket baterai <i>i</i> &isin; {{1, 2, 3, 4}} (<code>Baterai_1</code> sampai <code>Baterai_4</code>) ke empat rute pengiriman <i>j</i> &isin; {{1, 2, 3, 4}} (<code>Rute_A</code> sampai <code>Rute_D</code>). Biaya operasional <i>c<sub>ij</sub></i> (dalam ribu Rupiah) diambil langsung dari sheet <code>Matriks_Penugasan</code>. Variabel keputusan biner <i>x<sub>ij</sub></i> &isin; {{0, 1}} bernilai 1 jika <code>Baterai_i</code> melayani <code>Rute_j</code>, dan 0 jika tidak.
 </p>
-<div class="math-block">
-  <div class="math-line"><b>Variabel Keputusan (1A):</b> <i>x<sub>ij</sub></i> &isin; {{0, 1}}, bernilai 1 jika <code>Baterai_i</code> ditugaskan ke <code>Rute_j</code>, dan 0 jika tidak.</div>
-  <div class="math-line"><b>Fungsi Tujuan (1A):</b> min <i>Z</i><sub>1A</sub> = &sum;<sub><i>i</i>=1..4</sub> &sum;<sub><i>j</i>=1..4</sub> <i>c<sub>ij</sub> x<sub>ij</sub></i></div>
-  <div class="math-line"><b>Kendala Penugasan Satu-ke-Satu (1A):</b> &sum;<sub><i>j</i>=1..4</sub> <i>x<sub>ij</sub></i> = 1 (&forall;<i>i</i> &isin; {{1..4}}) dan &sum;<sub><i>i</i>=1..4</sub> <i>x<sub>ij</sub></i> = 1 (&forall;<i>j</i> &isin; {{1..4}}).</div>
+<div class="eq-box">
+  <div class="eq-row">
+    <div class="eq-expr">
+      min <i>Z</i><sub>1A</sub> = {sigma_html("4", "<i>i</i>=1")} {sigma_html("4", "<i>j</i>=1")} <i>c<sub>ij</sub> x<sub>ij</sub></i>
+    </div>
+    <div class="eq-num">(1)</div>
+  </div>
+  <div class="eq-row">
+    <div class="eq-expr">
+      {sigma_html("4", "<i>j</i>=1")} <i>x<sub>ij</sub></i> = 1 &nbsp;(&forall;<i>i</i> &isin; {{1, 2, 3, 4}}), &nbsp;&nbsp;&nbsp;
+      {sigma_html("4", "<i>i</i>=1")} <i>x<sub>ij</sub></i> = 1 &nbsp;(&forall;<i>j</i> &isin; {{1, 2, 3, 4}})
+    </div>
+    <div class="eq-num">(2)</div>
+  </div>
 </div>
 <p>
-  Pada <b>Bagian 1B (Skenario 3)</b>, unit <code>Baterai_2</code> menjalani perawatan darurat sehingga hanya tiga unit aktif yang tersedia (<code>Baterai_1</code>, <code>Baterai_3</code>, <code>Baterai_4</code>). Untuk mempertahankan matriks bujursangkar 4 &times; 4, baris <code>Baterai_2</code> diganti dengan satu baris semu (<code>Dummy</code>) berbiaya penalti tidak terlayani <i>c</i><sub>Dummy,<i>j</i></sub> = <i>M</i> = 500 untuk seluruh <i>j</i> &isin; {{1, 2, 3, 4}}, sedangkan fungsi tujuan <i>Z</i><sub>1B</sub> dan kendala satu-ke-satu tetap mengikuti struktur Bagian 1A.
+  Pada <b>Bagian 1B (Skenario 3)</b>, unit <code>Baterai_2</code> masuk perawatan darurat sehingga armada yang beroperasi tinggal tiga unit (<code>Baterai_1</code>, <code>Baterai_3</code>, dan <code>Baterai_4</code>). Agar matriks penugasan tetap bujursangkar 4 &times; 4, kami mengganti baris <code>Baterai_2</code> dengan satu baris semu (<code>Dummy</code>) berbiaya penalti <i>c</i><sub>Dummy,<i>j</i></sub> = <i>M</i> = 500 untuk seluruh rute <i>j</i>, sedangkan bentuk fungsi tujuan <i>Z</i><sub>1B</sub> dan kendala (2) tetap sama.
 </p>
 
 <h2 class="subsec">1.2 Tahap 2: Penjadwalan Penggantian &amp; Mode Pengisian Baterai (ILP)</h2>
 <p>
-  Tahap 2 memodelkan operasi unit fokus <code>Data_3</code> selama <i>T</i> = 180 siklus (<i>t</i> = 1, ..., 180). Parameter tiap siklus terdiri atas penurunan kapasitas dasar &delta;<sub><i>t</i></sub> = <i>C</i><sub><i>t</i>&minus;1</sub><sup>raw</sup> &minus; <i>C</i><sub><i>t</i></sub><sup>raw</sup> (dengan &delta;<sub>1</sub> = 0), biaya pengisian normal <i>c</i><sub><i>t</i></sub><sup>norm</sup>, biaya pengisian cepat <i>c</i><sub><i>t</i></sub><sup>fast</sup>, dan biaya penggantian baterai <i>c</i><sub><i>t</i></sub><sup>rep</sup> (ribu Rupiah), dengan penalti degradasi pengisian cepat &gamma; = 0,15% per siklus dan kapasitas awal <i>C</i><sub>0</sub> = 100%.
+  Tahap 2 memodelkan unit baterai pada sheet <code>Data_3</code> selama <i>T</i> = 180 siklus (<i>t</i> = 1, ..., 180). Tiap siklus memiliki laju penurunan kapasitas dasar &delta;<sub><i>t</i></sub> = <i>C</i><sub><i>t</i>&minus;1</sub><sup>raw</sup> &minus; <i>C</i><sub><i>t</i></sub><sup>raw</sup> (dengan &delta;<sub>1</sub> = 0), biaya pengisian normal <i>c<sub>t</sub></i><sup>norm</sup>, biaya pengisian cepat <i>c<sub>t</sub></i><sup>fast</sup>, dan biaya ganti baterai <i>c<sub>t</sub></i><sup>rep</sup> (ribu Rupiah). Kapasitas awal ditetapkan <i>C</i><sub>0</sub> = 100%, dengan penalti degradasi <i>Fast Charging</i> &gamma; = 0,15% per siklus.
 </p>
-<div class="math-block">
-  <div class="math-line"><b>Variabel Keputusan (2A):</b> <i>y<sub>t</sub></i> &isin; {{0, 1}} (1 jika baterai diganti pada awal siklus <i>t</i>), <i>z<sub>t</sub></i> &isin; {{0, 1}} (1 jika memilih <i>Fast Charging</i> pada siklus <i>t</i>, 0 jika <i>Normal Charging</i>), dan <i>C<sub>t</sub></i> &isin; [0, 100] (kapasitas efektif akhir siklus <i>t</i> dalam %).</div>
-  <div class="math-line"><b>Fungsi Tujuan (2A):</b> min <i>Z</i><sub>2</sub> = &sum;<sub><i>t</i>=1..180</sub> [ <i>c<sub>t</sub></i><sup>norm</sup>(1 &minus; <i>z<sub>t</sub></i>) + <i>c<sub>t</sub></i><sup>fast</sup> <i>z<sub>t</sub></i> + <i>c<sub>t</sub></i><sup>rep</sup> <i>y<sub>t</sub></i> ]</div>
-  <div class="math-line"><b>Linearisasi Dinamika Kapasitas (Big-<i>M</i>, <i>M</i> = 100):</b></div>
-  <div class="math-line">&bull; <i>C<sub>t</sub></i> &le; <i>C</i><sub><i>t</i>&minus;1</sub> &minus; &delta;<sub><i>t</i></sub> &minus; 0,15 <i>z<sub>t</sub></i> + 100 <i>y<sub>t</sub></i>, &nbsp; <i>C<sub>t</sub></i> &ge; <i>C</i><sub><i>t</i>&minus;1</sub> &minus; &delta;<sub><i>t</i></sub> &minus; 0,15 <i>z<sub>t</sub></i> &minus; 100 <i>y<sub>t</sub></i> &nbsp; (&forall;<i>t</i> = 1..180)</div>
-  <div class="math-line">&bull; <i>C<sub>t</sub></i> &le; 100 dan <i>C<sub>t</sub></i> &ge; 100 <i>y<sub>t</sub></i> (memastikan kapasitas tepat ter-reset ke 100% saat <i>y<sub>t</sub></i> = 1)</div>
-  <div class="math-line"><b>Kendala Operasional (2A):</b></div>
-  <div class="math-line">&bull; Batas aman kapasitas: <i>C<sub>t</sub></i> &ge; 70 (&forall;<i>t</i> = 1..180)</div>
-  <div class="math-line">&bull; Kuota penggantian baterai: &sum;<sub><i>t</i>=1..180</sub> <i>y<sub>t</sub></i> &le; 2</div>
-  <div class="math-line">&bull; Kuota <i>Fast Charging</i>: &sum;<sub><i>t</i>=1..180</sub> <i>z<sub>t</sub></i> &le; &lfloor;0,40 &times; 180&rfloor; = 72</div>
+<p>
+  Kami mendefinisikan tiga variabel per siklus: <i>y<sub>t</sub></i> &isin; {{0, 1}} bernilai 1 jika baterai diganti pada awal siklus <i>t</i>, <i>z<sub>t</sub></i> &isin; {{0, 1}} bernilai 1 jika menggunakan <i>Fast Charging</i> (0 jika <i>Normal Charging</i>), serta <i>C<sub>t</sub></i> &isin; [0, 100] sebagai kapasitas efektif baterai (%) pada akhir siklus <i>t</i>.
+</p>
+<div class="eq-box">
+  <div class="eq-row">
+    <div class="eq-expr">
+      min <i>Z</i><sub>2</sub> = {sigma_html("180", "<i>t</i>=1")} &nbsp;[ <i>c<sub>t</sub></i><sup>norm</sup>(1 &minus; <i>z<sub>t</sub></i>) + <i>c<sub>t</sub></i><sup>fast</sup> <i>z<sub>t</sub></i> + <i>c<sub>t</sub></i><sup>rep</sup> <i>y<sub>t</sub></i> ]
+    </div>
+    <div class="eq-num">(3)</div>
+  </div>
+  <div class="eq-row">
+    <div class="eq-expr">
+      <i>C<sub>t</sub></i> =
+      <span class="cases-wrap">
+        <span class="cases-brace">&#123;</span>
+        <span class="cases-lines">
+          <span>100, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; jika <i>y<sub>t</sub></i> = 1</span>
+          <span><i>C</i><sub><i>t</i>&minus;1</sub> &minus; &delta;<sub><i>t</i></sub> &minus; 0,15 <i>z<sub>t</sub></i>, &nbsp;&nbsp;&nbsp; jika <i>y<sub>t</sub></i> = 0</span>
+        </span>
+      </span>
+    </div>
+    <div class="eq-num">(4)</div>
+  </div>
+  <div class="eq-row">
+    <div class="eq-expr-left">
+      <b>Linearisasi Big-<i>M</i> (<i>M</i> = 100) untuk (4):</b>
+      <i>C<sub>t</sub></i> &le; <i>C</i><sub><i>t</i>&minus;1</sub> &minus; &delta;<sub><i>t</i></sub> &minus; 0,15 <i>z<sub>t</sub></i> + 100 <i>y<sub>t</sub></i>, &nbsp;
+      <i>C<sub>t</sub></i> &ge; <i>C</i><sub><i>t</i>&minus;1</sub> &minus; &delta;<sub><i>t</i></sub> &minus; 0,15 <i>z<sub>t</sub></i> &minus; 100 <i>y<sub>t</sub></i>, &nbsp;
+      <i>C<sub>t</sub></i> &le; 100, &nbsp; dan &nbsp; <i>C<sub>t</sub></i> &ge; 100 <i>y<sub>t</sub></i>.
+    </div>
+    <div class="eq-num">(5)</div>
+  </div>
+  <div class="eq-row">
+    <div class="eq-expr-left">
+      <b>Kendala Operasional (2A):</b> &nbsp;
+      <i>C<sub>t</sub></i> &ge; 70 (&forall;<i>t</i>), &nbsp;&nbsp;
+      {sigma_html("180", "<i>t</i>=1")} <i>y<sub>t</sub></i> &le; 2, &nbsp;&nbsp;
+      {sigma_html("180", "<i>t</i>=1")} <i>z<sub>t</sub></i> &le; <span class="math-sym">&lfloor;</span>0,40 &times; 180<span class="math-sym">&rfloor;</span> = 72.
+    </div>
+    <div class="eq-num">(6)</div>
+  </div>
 </div>
 <p>
-  Pada <b>Bagian 2B (Skenario 3)</b>, dua kendala tambahan diberlakukan pada model 2A:
+  Pada <b>Bagian 2B (Skenario 3)</b>, kami menambahkan dua kendala jadwal bengkel dan kapasitas gardu:
 </p>
-<ul>
-  <li>Pembatasan jadwal bengkel kelipatan 15 siklus: <i>y<sub>t</sub></i> = 0 untuk seluruh <i>t</i> &notin; {{15, 30, 45, ..., 180}}.</li>
-  <li>Larangan <i>Fast Charging</i> pada dua siklus berturut-turut: <i>z<sub>t</sub></i> + <i>z</i><sub><i>t</i>+1</sub> &le; 1 untuk seluruh <i>t</i> = 1, ..., 179.</li>
-</ul>
+<div class="eq-box">
+  <div class="eq-row">
+    <div class="eq-expr">
+      <i>y<sub>t</sub></i> = 0 &nbsp;(&forall;<i>t</i> &notin; {{15, 30, 45, ..., 180}}), &nbsp;&nbsp;&nbsp;
+      <i>z<sub>t</sub></i> + <i>z</i><sub><i>t</i>+1</sub> &le; 1 &nbsp;(&forall;<i>t</i> = 1, ..., 179)
+    </div>
+    <div class="eq-num">(7)</div>
+  </div>
+</div>
 
 <h1 class="sec">Bab II. Hasil Komputasi dan Analisis Sensitivitas</h1>
 
 <h2 class="subsec">2.1 Hasil Tahap 1 dan Verifikasi Metode Hungarian</h2>
 <p>
-  Penyelesaian dengan <code>scipy.optimize.linear_sum_assignment</code> dan verifikasi reduksi baris-kolom Metode Hungarian sama-sama menghasilkan total biaya minimum <b><i>Z</i><sub>1A</sub> = 750</b> ribu Rupiah pada kondisi normal dan <b><i>Z</i><sub>1B</sub> = 975</b> ribu Rupiah pada Skenario 3. Selisih biaya akibat gangguan adalah <b>&Delta;<i>Z</i><sub>1</sub> = +225</b> ribu Rupiah (naik <b>30,00%</b>).
+  Kami menyelesaikan model Tahap 1 dengan <code>scipy.optimize.linear_sum_assignment</code> dan memverifikasi setiap langkahnya lewat reduksi baris-kolom Metode Hungarian. Kedua cara memberikan hasil sama persis: biaya minimum <b><i>Z</i><sub>1A</sub> = 750</b> ribu Rupiah pada kondisi normal dan <b><i>Z</i><sub>1B</sub> = 975</b> ribu Rupiah pada Skenario 3, naik <b>&Delta;<i>Z</i><sub>1</sub> = +225</b> ribu Rupiah (<b>+30,00%</b>).
 </p>
+<div class="tbl-cap">Tabel 1. Perbandingan Alokasi Optimal dan Biaya Penugasan Armada (Tahap 1A vs Tahap 1B)</div>
 <table class="data-tbl">
   <thead>
     <tr>
@@ -435,10 +644,10 @@ def build_html(summary: dict, source_code: str) -> str:
   </tbody>
 </table>
 <p>
-  Pada matriks tereduksi akhir 1A, terdapat empat kombinasi solusi optimal alternatif dengan total biaya identik 750 (pasangan {{<code>Baterai_1</code>, <code>Baterai_3</code>}} dapat bertukar antara <code>Rute_C</code> dan <code>Rute_D</code>, serta {{<code>Baterai_2</code>, <code>Baterai_4</code>}} dapat bertukar antara <code>Rute_A</code> dan <code>Rute_B</code> karena selisih biaya antar-rute pada kedua pasang tersebut sama). Pada 1B, hal serupa terjadi antara <code>Baterai_1</code> dan <code>Baterai_4</code> pada <code>Rute_A</code> dan <code>Rute_B</code> (total tetap 975).
+  Jika dilihat pada matriks akhir Bagian 1A, terdapat empat kombinasi pasangan optimal bernilai total 750 karena selisih biaya antarrute pada pasangan {{<code>Baterai_1</code>, <code>Baterai_3</code>}} di <code>Rute_C</code>/<code>Rute_D</code> dan pasangan {{<code>Baterai_2</code>, <code>Baterai_4</code>}} di <code>Rute_A</code>/<code>Rute_B</code> bernilai sama. Pola serupa muncul di Bagian 1B antara <code>Baterai_1</code> dan <code>Baterai_4</code> pada <code>Rute_A</code> dan <code>Rute_B</code> dengan total biaya tetap 975.
 </p>
 <p>
-  Secara operasional, ketika <code>Baterai_2</code> keluar dari layanan, model mengorbankan <code>Rute_D (Berat)</code> kepada baris <code>Dummy</code> (penalti 500). Keputusan ini meminimalkan kerugian karena biaya layanan <code>Rute_D</code> oleh unit aktif berkisar 245 sampai 275, sedangkan selisih penalti bersih jika <code>Dummy</code> ditempatkan di <code>Rute_A</code> (500 &minus; 120 = 380) jauh lebih besar dibanding selisih pada <code>Rute_D</code> (500 &minus; 260 = 240). Tiga unit aktif otomatis mengisi rute berbiaya lebih rendah (<code>Rute_A</code>, <code>Rute_B</code>, <code>Rute_C</code>) dengan jumlah biaya riil 475 ribu Rupiah.
+  Ketika <code>Baterai_2</code> masuk perawatan darurat, model memilih melepaskan <code>Rute_D (Berat)</code> ke baris <code>Dummy</code> (penalti 500) dan mengisi <code>Rute_A</code>, <code>Rute_B</code>, serta <code>Rute_C</code> dengan total biaya riil 475 ribu Rupiah. Mengorbankan <code>Rute_D</code> memberi kerugian terkecil karena biaya layanan unit aktif di <code>Rute_D</code> sudah tinggi (245 sampai 275), sehingga selisih penalti bersihnya (500 &minus; 260 = 240) jauh lebih rendah daripada membuang <code>Rute_A</code> (500 &minus; 120 = 380).
 </p>
 
 {mat_1a_html}
@@ -447,8 +656,9 @@ def build_html(summary: dict, source_code: str) -> str:
 <div class="page-break"></div>
 <h2 class="subsec">2.2 Hasil Tahap 2 (ILP) dan Analisis Sensitivitas Skenario 3</h2>
 <p>
-  Kedua model ILP untuk <code>Data_3</code> (180 siklus) diselesaikan hingga optimal global menggunakan <code>scipy.optimize.milp</code> (solver HiGHS) dan seluruh kendala diverifikasi bernilai benar. Ringkasan kuantitatif Bagian 2A dan 2B disajikan pada tabel berikut.
+  Model ILP pada sheet <code>Data_3</code> (180 siklus) kami selesaikan hingga optimal global menggunakan <code>scipy.optimize.milp</code> (solver HiGHS), lalu seluruh kendala pada persamaan (4) hingga (7) kami uji ulang secara numerik. Tabel 2 merangkum keputusan dan rincian biaya kedua skenario.
 </p>
+<div class="tbl-cap">Tabel 2. Perbandingan Keputusan Optimal dan Rincian Biaya Siklus Hidup (Bagian 2A vs Bagian 2B)</div>
 <table class="data-tbl">
   <thead>
     <tr>
@@ -477,30 +687,31 @@ def build_html(summary: dict, source_code: str) -> str:
 </div>
 
 <p>
-  Pada <code>Data_3</code>, tarif <i>Fast Charging</i> lebih murah daripada <i>Normal Charging</i> di seluruh horizon (selisih hemat 12,96 ribu Rupiah pada <i>t</i> = 1 hingga 15,58 ribu Rupiah pada <i>t</i> = 180). Karena itu, kedua skenario memanfaatkan seluruh kuota 72 siklus <i>Fast Charging</i> (40,00%) dan hanya melakukan 1 kali penggantian baterai meski kuota mengizinkan 2 kali. Pada kondisi normal (2A), penggantian di <i>t</i> = 80 dipilih karena degradasi dasar pasca-penggantian (<i>t</i> = 81..180) sebesar 25,94% menyisakan margin 4,06% di atas batas aman 70%, cukup untuk menampung 27 penalti <i>Fast Charging</i> (4,05%) dengan kapasitas akhir tepat 70,01%.
+  Pada <code>Data_3</code>, tarif <i>Fast Charging</i> selalu lebih murah daripada <i>Normal Charging</i> sepanjang 180 siklus, dengan selisih hemat 12,96 ribu Rupiah di <i>t</i> = 1 sampai 15,58 ribu Rupiah di <i>t</i> = 180. Karena itulah kedua skenario menghabiskan penuh kuota 72 siklus <i>Fast Charging</i> (40,00%) dan cukup mengganti baterai 1 kali saja meski kuota mengizinkan 2 kali. Pada kondisi normal (2A), penggantian jatuh di <i>t</i> = 80 karena degradasi dasar sesudah ganti (<i>t</i> = 81..180) sebesar 25,94% masih menyisakan ruang 4,06% di atas batas aman 70%, cukup untuk menanggung 27 penalti <i>Fast Charging</i> (4,05%) hingga kapasitas akhir berhenti di 70,01%.
 </p>
 <p>
-  Pada Skenario 3 (2B), siklus <i>t</i> = 80 terlarang karena bukan kelipatan 15. Alih-alih memajukan penggantian ke <i>t</i> = 75, solver menggeser penggantian ke <b><i>t</i> = 90</b>. Jika penggantian dimajukan ke <i>t</i> = 75, degradasi dasar pada <i>t</i> = 76..180 mencapai 27,11%, sehingga margin kapasitas di atas 70% menyusut menjadi 2,89% dan hanya cukup untuk 19 siklus <i>Fast Charging</i> setelah <i>t</i> = 75 (total 57 siklus <i>Fast Charging</i>: 37 siklus sebelum <i>t</i> = 75 dan 20 siklus mulai <i>t</i> = 75, dengan total biaya 9.305,96 ribu Rupiah atau lebih mahal 161,61 ribu Rupiah dibanding <i>t</i> = 90). Sebaliknya, menggeser penggantian ke <i>t</i> = 90 memangkas degradasi pasca-penggantian menjadi 24,04%, sehingga 40 siklus <i>Fast Charging</i> dapat ditempatkan pada paruh kedua dan total kuota 72 siklus tetap terpenuhi.
+  Di Skenario 3 (2B), siklus <i>t</i> = 80 tertutup karena bengkel hanya buka tiap kelipatan 15 siklus. Mengapa solver menggeser penggantian ke <b><i>t</i> = 90</b> alih-alih memajukannya ke <i>t</i> = 75? Kami menguji simulasi paksa di <i>t</i> = 75 dan menemukan bahwa degradasi dasar pada <i>t</i> = 76..180 mencapai 27,11%, sehingga sisa ruang di atas batas 70% menyusut menjadi 2,89% atau hanya cukup untuk 19 siklus <i>Fast Charging</i> sesudah <i>t</i> = 75. Bersama batas anti-konsekutif di paruh awal (37 siklus), total <i>Fast Charging</i> jika mengganti di <i>t</i> = 75 turun menjadi 57 siklus dengan biaya 9.305,96 ribu Rupiah, lebih mahal 161,61 ribu Rupiah dibanding <i>t</i> = 90. Sebaliknya, menunda penggantian ke <i>t</i> = 90 memangkas degradasi dasar paruh kedua menjadi 24,04% sehingga kuota penuh 72 siklus tetap terpakai (32 sebelum <i>t</i> = 90 dan 40 mulai <i>t</i> = 90).
 </p>
 <p>
-  Secara finansial, pembatasan bengkel dan larangan pengisian cepat berurutan menaikkan total biaya sebesar <b>&Delta;<i>Z</i><sub>2</sub> = +89,46 ribu Rupiah</b> (+0,99%). Kenaikan ini terutama bersumber dari tarif penggantian yang lebih mahal saat baterai diganti pada <i>t</i> = 90 dibanding <i>t</i> = 80 (<i>c</i><sub>90</sub><sup>rep</sup> &minus; <i>c</i><sub>80</sub><sup>rep</sup> = 2.018,90 &minus; 1.951,15 = +67,75 ribu Rupiah), ditambah selisih komposisi tarif pengisian akibat pergeseran 12 slot <i>Fast Charging</i> ke paruh kedua (+32,00 &minus; 10,29 = +21,71 ribu Rupiah).
+  Dari perhitungan kami, aturan Skenario 3 menaikkan total biaya sebesar <b>&Delta;<i>Z</i><sub>2</sub> = +89,46 ribu Rupiah</b> (+0,99%). Tambahan biaya ini terutama berasal dari naiknya tarif penggantian baterai dari <i>t</i> = 80 ke <i>t</i> = 90 sebesar 2.018,90 &minus; 1.951,15 = +67,75 ribu Rupiah, ditambah selisih biaya pengisian sebesar +32,00 &minus; 10,29 = +21,71 ribu Rupiah akibat bergesernya 12 slot <i>Fast Charging</i> ke siklus akhir yang bertarif sedikit lebih tinggi.
 </p>
 
 <h1 class="sec">Bab III. Kesimpulan</h1>
 <p>
-  Optimasi dua tahap pada Kelompok 11 menunjukkan bahwa gangguan operasional Skenario 3 meningkatkan biaya pada kedua tahap, tetapi tidak mengubah kapasitas penggunaan <i>Fast Charging</i> secara keseluruhan. Pada Tahap 1, absennya <code>Baterai_2</code> menaikkan biaya penugasan dari <i>Z</i><sub>1A</sub> = 750 menjadi <i>Z</i><sub>1B</sub> = 975 ribu Rupiah (&Delta;<i>Z</i><sub>1</sub> = +225 ribu Rupiah atau +30,00%) karena <code>Rute_D (Berat)</code> tidak dapat dilayani oleh armada tersisa. Pada Tahap 2 (<code>Data_3</code>), aturan bengkel kelipatan 15 siklus menggeser penggantian tunggal dari <i>t</i> = 80 (<i>Z</i><sub>2A</sub> = 9.054,89 ribu Rupiah) ke <i>t</i> = 90 (<i>Z</i><sub>2B</sub> = 9.144,35 ribu Rupiah), sehingga menimbulkan tambahan biaya siklus hidup &Delta;<i>Z</i><sub>2</sub> = +89,46 ribu Rupiah (+0,99%) sambil tetap menjaga kapasitas akhir di atas ambang 70% (70,11%) dan kuota <i>Fast Charging</i> pada 72 siklus (40,00%).
+  Dari hasil optimasi dua tahap untuk Kelompok 11, aturan Skenario 3 menaikkan biaya pada kedua tahap tanpa mengurangi pemanfaatan kuota <i>Fast Charging</i>. Pada Tahap 1, absennya <code>Baterai_2</code> menaikkan biaya penugasan dari <i>Z</i><sub>1A</sub> = 750 menjadi <i>Z</i><sub>1B</sub> = 975 ribu Rupiah (&Delta;<i>Z</i><sub>1</sub> = +225 ribu Rupiah atau +30,00%) karena <code>Rute_D (Berat)</code> tidak dapat terlayani oleh tiga baterai tersisa. Pada Tahap 2 (<code>Data_3</code>), pembatasan jadwal bengkel kelipatan 15 siklus menggeser penggantian baterai dari <i>t</i> = 80 (<i>Z</i><sub>2A</sub> = 9.054,89 ribu Rupiah) ke <i>t</i> = 90 (<i>Z</i><sub>2B</sub> = 9.144,35 ribu Rupiah) dengan tambahan biaya &Delta;<i>Z</i><sub>2</sub> = +89,46 ribu Rupiah (+0,99%), sementara kapasitas akhir tetap aman di 70,11% dan <i>Fast Charging</i> tetap 72 siklus (40,00%).
 </p>
 <p>
-  Sebagai rekomendasi operasional, manajemen disarankan menyiapkan unit cadangan atau kontrak sewa baterai khusus rute berat selama periode perawatan darurat apabila biaya pengadaan sementara di bawah selisih penalti bersih <i>M</i> &minus; <i>c</i><sub><i>i</i>,4</sub> = 225 hingga 255 ribu Rupiah agar <code>Rute_D</code> tetap beroperasi. Untuk penjadwalan pengisian baterai tipe <code>Data_3</code> di bawah aturan gardu anti-konsekutif dan bengkel 15-siklus, penggantian sebaiknya dijadwalkan pada <i>t</i> = 90 (bukan <i>t</i> = 75) dengan pola <i>Fast Charging</i> selang-seling yang lebih padat setelah penggantian (40 siklus pada <i>t</i> = 90..180) guna menjaga penghematan tarif pengisian tanpa melanggar batas aman kapasitas 70%.
+  Untuk menekan penalti rute tidak terlayani saat perawatan darurat, pengelola armada sebaiknya menyiapkan unit sewa sementara untuk <code>Rute_D</code> selama biaya sewanya di bawah selisih penalti bersih <i>M</i> &minus; <i>c</i><sub><i>i</i>,4</sub>, yakni 225 sampai 255 ribu Rupiah. Untuk pengelolaan baterai tipe <code>Data_3</code> di bawah jadwal bengkel 15-siklus dan gardu anti-konsekutif, penggantian lebih hemat ditempatkan pada <i>t</i> = 90 daripada <i>t</i> = 75 dengan pengisian cepat selang-seling yang lebih rapat setelah penggantian (40 siklus pada <i>t</i> = 90..180).
 </p>
 
 <div class="page-break"></div>
 <h1 class="sec">Lampiran 1. Tabel Kontribusi Pembagian Tugas Kelompok</h1>
-<p><b>Keterangan Identitas Anggota Kelompok 11 (2 Anggota):</b></p>
+<p><b>Identitas Anggota Kelompok 11 (2 Anggota):</b></p>
 <ul>
   <li><b>Agt. 1</b> : {html.escape(MEMBERS[0]['name'])} (NIM: {html.escape(MEMBERS[0]['nim'])})</li>
   <li><b>Agt. 2</b> : {html.escape(MEMBERS[1]['name'])} (NIM: {html.escape(MEMBERS[1]['nim'])})</li>
 </ul>
+<div class="tbl-cap">Tabel 3. Pembagian Tugas dan Persentase Kontribusi Anggota Kelompok 11</div>
 <table class="data-tbl">
   <thead>
     <tr>
@@ -515,7 +726,7 @@ def build_html(summary: dict, source_code: str) -> str:
     <tr><td>1</td><td>Formulasi Model Matematis (Tahap 1 &amp; 2)</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
     <tr><td>2</td><td>Pemrograman Python (Solver ILP &amp; Visualisasi)</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
     <tr><td>3</td><td>Eksperimen Skenario &amp; Analisis Sensitivitas</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
-    <tr><td>4</td><td>Penyusunan Laporan (Bab I&ndash;III &amp; Lampiran)</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
+    <tr><td>4</td><td>Penyusunan Laporan (Bab I sampai III &amp; Lampiran)</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
     <tr><td>5</td><td>Verifikasi Numerik &amp; Pemeriksaan Akhir Kode</td><td class="num">50%</td><td class="num">50%</td><td class="num">100%</td></tr>
     <tr class="tot-row">
       <td colspan="2">Rata-Rata Kontribusi Keseluruhan per Anggota</td>
@@ -525,11 +736,11 @@ def build_html(summary: dict, source_code: str) -> str:
     </tr>
   </tbody>
 </table>
-<p class="note-small">Catatan: Kelompok 11 pada kelas ini beranggotakan 2 orang, sehingga kolom kontribusi disesuaikan untuk Agt. 1 dan Agt. 2 dengan jumlah tiap baris dan rata-rata keseluruhan tepat 100%.</p>
+<p class="note-small">Catatan: Kelompok 11 beranggotakan 2 orang, sehingga kolom kontribusi disesuaikan untuk Agt. 1 dan Agt. 2 dengan jumlah tiap baris dan rata-rata keseluruhan tepat 100%.</p>
 
 <div class="page-break"></div>
 <h1 class="sec">Lampiran 2. Kode Sumber Python (<code>optimasi_ev_kelompok11.py</code>)</h1>
-<pre class="code-box">{code_escaped}</pre>
+{code_html}
 
 </body>
 </html>
